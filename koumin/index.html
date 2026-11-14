@@ -50,6 +50,7 @@
   .shibou-list{max-height:52vh;overflow-y:auto;border:2px solid var(--line);border-radius:14px;background:#fff;margin-bottom:12px}
   .shibou-list label{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px}
   .shibou-list input{width:20px;height:20px}
+  .shibou-list .shibou-head{position:sticky;top:0;background:var(--paper);color:var(--ink-soft);font-size:13px;font-weight:700;padding:6px 14px;border-bottom:1px solid var(--line)}
   .btn[disabled]{opacity:.5}
   .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
   .greet{font-size:14px;color:var(--ink-soft)}
@@ -379,6 +380,7 @@
       <button class="btn secondary" id="subjectBackBtn">📚 教科をえらぶ</button>
       <button class="btn secondary" id="logoutBtn">ログアウト</button>
     </div>
+    <div class="toolrow" id="shareRow" style="display:none"><button class="btn secondary" id="shareBtn">友だちに送る</button></div>
   </section>
 
   <!-- クイズ -->
@@ -1296,22 +1298,30 @@ function openShibouPick(){
   if(!SHIBOU)return;
   const picked=new Set(loadPicked());
   const fromSched=new Set(shibouSchoolIds().filter(sid=>!picked.has(sid)));
-  const list=Object.keys(SHIBOU).filter(shibouHas).map(sid=>({sid,n:SHIBOU[sid].n})).sort((a,b)=>a.n.localeCompare(b.n,"ja"));
+  const list=Object.keys(SHIBOU).filter(shibouHas).map(sid=>({sid,n:SHIBOU[sid].n,on:picked.has(sid)||fromSched.has(sid)})).sort((a,b)=>a.n.localeCompare(b.n,"ja"));
   const host=$('shibouList'); host.innerHTML="";
-  list.forEach(o=>{
+  // えらんでいる学校を上にまとめる（2026-11-14: 五十音順の約150校の中で、どこをえらんでいるか分からずチェックを外しにくかった）。
+  // 並びは画面を開いたときに決める。チェックを付け外ししても、その場では行を動かさない（指の下で行が動くと押しまちがえる）。
+  const sel=list.filter(o=>o.on), rest=list.filter(o=>!o.on);
+  const head=t=>{const d=document.createElement('div');d.className="shibou-head";d.textContent=t;host.appendChild(d);};
+  const add=o=>{
     const lb=document.createElement('label'); lb.dataset.name=o.n;
     const cb=document.createElement('input'); cb.type="checkbox"; cb.value=o.sid;
-    cb.checked=picked.has(o.sid)||fromSched.has(o.sid); cb.disabled=fromSched.has(o.sid);
+    cb.checked=o.on; cb.disabled=fromSched.has(o.sid);
     const tx=document.createElement('span'); tx.textContent=o.n+(fromSched.has(o.sid)?"（併願表）":"");
     lb.append(cb,tx); host.appendChild(lb);
-  });
+  };
+  if(sel.length){head("えらんでいる学校");sel.forEach(add);head("ほかの学校");}
+  rest.forEach(add);
+  host.scrollTop=0;
   $('shibouFilter').value="";
   $('shibouPickNote').textContent="いくつでもえらべるよ。過去問を集計した学校だけ出ているよ。"+(TENANT==="public"?"入試日程DBの併願表に入れた学校は、自動で入るよ。":"");
   show('shibouPick');
 }
 $('shibouHint').onclick=openShibouPick;
 $('shibouEdit').onclick=openShibouPick;
-$('shibouFilter').oninput=()=>{const q=$('shibouFilter').value.trim();document.querySelectorAll('#shibouList label').forEach(l=>{l.style.display=(!q||l.dataset.name.includes(q))?"":"none";});};
+$('shibouFilter').oninput=()=>{const q=$('shibouFilter').value.trim();document.querySelectorAll('#shibouList label').forEach(l=>{l.style.display=(!q||l.dataset.name.includes(q))?"":"none";});
+  document.querySelectorAll('#shibouList .shibou-head').forEach(h=>{h.style.display=q?"none":"";});}; // さがしている間は区切りの見出しを出さない
 $('shibouSave').onclick=()=>{
   const ids=[...document.querySelectorAll('#shibouList input:checked:not(:disabled)')].map(c=>c.value)
     .concat(SHIBOU?loadPicked().filter(sid=>!shibouHas(sid)):[]); // 一覧に出ない学校（他教科だけの学校）の選択は残す
@@ -1818,6 +1828,19 @@ function applyBrand(){
 // 外部版だけの見た目：校舎欄を出さない・塾前提の文言を外す（塾生版は何もしない）
 function applyTenantUI(){
   if(TENANT!=="public")return;
+  // 友だちに送る（外部版のみ。2026-11-03）: これまでの登録の波は閉じた場所での口コミだけだったので、口コミの量を src=share で測れるようにする。
+  // Web Share API（iPhone / Android の共有シート）があればそれを、無ければリンクをクリップボードにコピーする。
+  // ここ（TENANT 定義後・init から1回呼ばれる）に置く。スクリプト上部に置くと const TENANT の初期化前参照で起動ごと止まる（2026-11-03 ローカル確認で検出）。
+  const SHARE_URL="https://derubato.app/?src=share";
+  $('shareRow').style.display="";
+  $('shareBtn').onclick=async()=>{
+    const b=$('shareBtn');
+    try{
+      if(navigator.share){await navigator.share({title:"デルバト",text:"中学受験の社会・理科・国語の問題。登録なしで解けるよ",url:SHARE_URL});return;}
+      await navigator.clipboard.writeText(SHARE_URL);
+      b.textContent="リンクをコピーしたよ"; setTimeout(()=>{b.textContent="友だちに送る";},2000);
+    }catch(e){ /* 共有シートのキャンセル・非対応は何もしない */ }
+  };
   $('campusField').style.display='none';
   $('rankTabs').style.display='none'; // ランキングの校舎タブ（外部版の利用者は校舎を持たない）
   const tn=$('nickTeacherNote'); if(tn)tn.style.display='none';
