@@ -1313,10 +1313,10 @@ function openShibouPick(){
   };
   if(sel.length){head("えらんでいる学校");sel.forEach(add);head("ほかの学校");}
   rest.forEach(add);
-  host.scrollTop=0;
   $('shibouFilter').value="";
   $('shibouPickNote').textContent="いくつでもえらべるよ。過去問を集計した学校だけ出ているよ。"+(TENANT==="public"?"入試日程DBの併願表に入れた学校は、自動で入るよ。":"");
   show('shibouPick');
+  host.scrollTop=0; // 画面を出した後で先頭に戻す。出す前（display:none の間）に書いても効かず、前に開いたときの位置が残る（2026-11-26）
 }
 $('shibouHint').onclick=openShibouPick;
 $('shibouEdit').onclick=openShibouPick;
