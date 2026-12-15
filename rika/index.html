@@ -146,6 +146,14 @@
   #done .reward{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;display:flex;justify-content:space-around}
   #done .reward div{font-size:13px;color:var(--ink-soft)}
   #done .reward b{display:block;font-size:26px;color:var(--ink);margin-top:2px}
+  /* 次に開く理由（外部版のみ・2026-12-15）。影なし・1px線 */
+  #done .next{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;text-align:left;font-size:13px;line-height:1.7;color:var(--ink)}
+  #done .next-h{font-size:13px;font-weight:700;color:var(--ink-soft);margin-bottom:2px}
+  #done .next ul{margin:0;padding:0;list-style:none}
+  #done .next li{padding:2px 0}
+  #done .a2hs{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--ink-soft)}
+  #done .a2hs span{flex:1}
+  #done .a2hs button{border:0;background:none;color:var(--ink-soft);font-size:15px;line-height:1;padding:6px 8px;margin:-6px -8px 0 0;cursor:pointer}
   .xp-pop{color:var(--gold);font-weight:800}
   /* 取り込み画面 */
   #import{gap:14px}
@@ -182,6 +190,13 @@
   .collection-head h2{margin:0}
   .coll-count{font-size:12px;color:var(--ink-soft)}
   .coll-count b{color:var(--green);font-size:16px}
+  /* 2026-12-07 ホームの進み具合：一度でも正解した問題の数（everCorrect）。終わりが見えると続けやすい */
+  .home-prog{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;margin-bottom:16px}
+  .home-prog-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink-soft)}
+  .home-prog-head b{color:var(--green);font-size:16px;font-variant-numeric:tabular-nums}
+  .home-prog-bar{height:6px;border-radius:3px;background:var(--line);margin:8px 0 6px;overflow:hidden}
+  .home-prog-bar i{display:block;height:100%;background:var(--green);border-radius:3px}
+  .home-prog-note{font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
   .hbadge-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
   .hbadge{border:none;background:none;font-family:inherit;cursor:pointer;padding:6px 2px;border-radius:12px;
     display:flex;flex-direction:column;align-items:center;gap:3px;transition:transform .1s}
@@ -339,6 +354,11 @@
       <div>登録しないで解いているよ。記録はこの端末にだけ残るよ。<br>登録すると、ほかの端末でも続きができて、ランキングにも出られるよ。</div>
       <button class="btn secondary" id="guestRegBtn">登録する</button>
     </div>
+    <div class="home-prog" id="homeProg">
+      <div class="home-prog-head"><span>正解した問題</span><span><b id="progDone">0</b> / <span id="progTotal">0</span>問</span></div>
+      <div class="home-prog-bar"><i id="progBar" style="width:0%"></i></div>
+      <div class="home-prog-note" id="progNote"></div>
+    </div>
     <div class="collection">
       <div class="collection-head"><h2>称号コレクション</h2><span class="coll-count"><b id="collGot">0</b> / <span id="collTotal">20</span></span></div>
       <div class="hbadge-grid" id="homeBadgeGrid"></div>
@@ -438,6 +458,11 @@
       <div>ゲットXP<b class="xp-pop" id="dXp">+80</b></div>
     </div>
     <div class="greet" style="text-align:center" id="dStreakMsg">🔥 連続記録がのびたよ！</div>
+    <div class="next" id="dNext" style="display:none">
+      <div class="next-h">次に開いたら</div>
+      <ul id="dNextList"></ul>
+      <div class="a2hs" id="dA2hs" style="display:none"><span id="dA2hsText"></span><button id="dA2hsX" aria-label="この案内を閉じる">×</button></div>
+    </div>
     <button class="btn" id="backHome">ホームへ戻る</button>
     <button class="btn secondary" id="againBtn">もう一セットやる</button>
   </section>
@@ -960,7 +985,7 @@ const DEFAULT_CARDS = [
   {"id": "g017b-photo-resp", "comp": "生物編", "pref": "植物", "cat": "グラフの読み取り", "type": "single", "q": "アは光が当たっていないとき。この植物が呼吸で出す二酸化炭素の量は、グラフの目もりでいくつ？", "a": ["2"], "choices": ["2", "0", "1", "4"], "note": "光がないと光合成はできず、呼吸だけ。アで出している2が呼吸の量。呼吸は明るさに関係なく続く。", "region": "生物", "badgeCat": "植物", "image": "g017-photosynthesis-graph.png"},
   {"id": "g017c-photo-gross", "comp": "生物編", "pref": "植物", "cat": "グラフの読み取り", "type": "single", "q": "呼吸の量は明るさで変わらないとする。イの明るさのとき、光合成で吸収している二酸化炭素の量は目もりでいくつ？", "a": ["2"], "choices": ["0", "4", "2", "1"], "note": "イの出入りは0。呼吸で出す2をちょうど光合成で吸収している。光合成の量＝0＋2＝2。", "region": "生物", "badgeCat": "植物", "image": "g017-photosynthesis-graph.png"},
   {"id": "g017d-photo-weak", "comp": "生物編", "pref": "植物", "cat": "グラフの読み取り", "type": "single", "q": "呼吸の量は明るさで変わらないとする。アとイのまん中の明るさのとき、光合成で吸収する二酸化炭素の量は目もりでいくつ？", "a": ["1"], "choices": ["0", "3", "2", "1"], "note": "グラフは－1（1放出）。光合成の量＝見かけの量＋呼吸の量＝－1＋2＝1。出していても光合成はしている。", "region": "生物", "badgeCat": "植物", "image": "g017-photosynthesis-graph.png"},
-  {"id": "g017e-photo-both", "comp": "生物編", "pref": "植物", "cat": "グラフの読み取り", "type": "single", "q": "アとイの間の明るさでは、植物は二酸化炭素を出している。このとき植物が行っているはたらきはどれ？", "a": ["光合成と呼吸（呼吸の方が多い）"], "choices": ["呼吸だけ", "光合成と呼吸（呼吸の方が多い）", "光合成だけ", "光合成と呼吸（光合成の方が多い）"], "note": "光が当たれば光合成をしている。ただ呼吸の方が多いので、差し引きで二酸化炭素を出す。", "region": "生物", "badgeCat": "植物", "image": "g017-photosynthesis-graph.png"},
+  {"id": "g017e-photo-both", "comp": "生物編", "pref": "植物", "cat": "グラフの読み取り", "type": "single", "q": "アとイの間の明るさでは、植物は二酸化炭素を出している。このとき植物が行っているはたらきはどれ？", "a": ["光合成と呼吸で、呼吸の方が多い"], "choices": ["呼吸だけ", "光合成と呼吸で、呼吸の方が多い", "光合成だけ", "光合成と呼吸で、光合成の方が多い"], "note": "光が当たれば光合成をしている。ただ呼吸の方が多いので、差し引きで二酸化炭素を出す。", "region": "生物", "badgeCat": "植物", "image": "g017-photosynthesis-graph.png"},
   {"id": "g018b-transpiration-front", "comp": "生物編", "pref": "植物", "cat": "グラフの読み取り", "type": "single", "q": "葉の表から蒸散した水の量は何g？", "a": ["2g"], "choices": ["11g", "2g", "8g", "10g"], "note": "表をふさいだＢは表から出ない分だけ少ない。Ａ13－Ｂ11＝2g（Ｃ5－Ｄ3でも2g）。", "region": "生物", "badgeCat": "植物", "image": "g018-transpiration-graph.png"},
   {"id": "g018c-transpiration-pair", "comp": "生物編", "pref": "植物", "cat": "グラフの読み取り", "type": "single", "q": "葉の裏からの蒸散量は、ＡとＣの差で求められる。ほかには、どれとどれの差でも求められる？", "a": ["ＢとＤ"], "choices": ["ＡとＢ", "ＣとＤ", "ＢとＤ", "ＡとＤ"], "note": "ＢとＤのちがいは葉の裏にワセリンがあるかだけ。11－3＝8gで、Ａ13－Ｃ5＝8gと同じになる。", "region": "生物", "badgeCat": "植物", "image": "g018-transpiration-graph.png"},
   {"id": "g018d-transpiration-leaf", "comp": "生物編", "pref": "植物", "cat": "グラフの読み取り", "type": "single", "q": "葉の表と裏から蒸散した水の量は、合わせて何g？", "a": ["10g"], "choices": ["10g", "13g", "16g", "3g"], "note": "何もぬらないＡから、葉の両面をふさいだＤを引く。13－3＝10g（表2g＋裏8g）。", "region": "生物", "badgeCat": "植物", "image": "g018-transpiration-graph.png"},
@@ -1971,7 +1996,7 @@ $('loginBtn').onclick=async()=>{
   if(!LOGIN_PIN_RE.test(p)){$('loginMsg').textContent="番号は数字（4〜8桁）で入れてね";return;} // v8.1: ログインは両テナントとも4〜8桁
   $('loginBtn').disabled=true;
   try{
-    let onlineOk=false, srvCampus="", srvWeek=0, srvNoLimit=null; // srvNoLimit: 時間制限なしモード（null=サーバから取れなかった）
+    let onlineOk=false, srvCampus="", srvWeek=0, srvNoLimit=null, newReg=false; // srvNoLimit: 時間制限なしモード（null=サーバから取れなかった）
     if(ONLINE()){
       $('loginMsg').textContent="通信中…";
       try{
@@ -1987,7 +2012,7 @@ $('loginBtn').onclick=async()=>{
             : await rpc('register_player',{p_nick:n,p_number:p,p_campus:campus});
           if(!r.ok){$('loginMsg').textContent=REG_ERR[r.reason]||"登録できませんでした";clearSharedIfMatches(n,p);return;}
           clearSrc(); // 登録できたら流入元は役目を終える
-          r.week_score=0;
+          r.week_score=0; newReg=true;
         }else if(!r.ok&&r.reason==='locked'){
           // v8.1: 番号の照合に10回続けて失敗したので15分ロック中（両テナント共通）。
           // 番号自体は合っているかもしれないので、共有ログイン情報は消さない（消すと他教科まで巻き添えになる）。
@@ -2040,6 +2065,9 @@ $('loginBtn').onclick=async()=>{
     await fetchAssignments(); // 先生からの課題を取得（オフライン時は空のまま）
     alogFlush(); // 前回アプリを閉じたまま残っていた解答ログを回収する（途中離脱を救う本体。await しない）
     renderHome(); show('home');
+    // 外部版で新しく登録し、まだ1問も解いていない人は、ホームで止まらずそのまま10問へ（2026-12-15）。
+    // 登録した36人のうち10人が1問も解いていなかったため。ゲストで解いてから登録した人は記録があるのでホームのまま。
+    if(newReg&&TENANT==="public"&&!Object.keys(state.reviews||{}).length)startQuiz("ALL");
     flushScore();
     maybeShowWeeklyResult(); // 週次リザルト（先週の確定結果を週1回だけモーダル表示。オフライン時は何もしない）
   }finally{ $('loginBtn').disabled=false; $('autoSplash').style.display='none'; }
@@ -2057,6 +2085,7 @@ function renderHome(){
   $('guestNote').style.display=state.guest?"":"none";
   $('streakN').textContent=state.streak;
   refreshBadges();
+  renderHomeProgress();
   renderHomeBadges();
   renderKadai();
   renderShibou();
@@ -2080,6 +2109,21 @@ function renderHome(){
   const nnig = nigateCards().length;
   $('modeNigate').style.display = nnig>0 ? "" : "none";
   $('nigateCount').textContent = nnig>0 ? nnig+"問" : "";
+}
+
+// ホームの進み具合：この教科の全問のうち、一度でも正解した問題の数（2026-12-07）
+function renderHomeProgress(){
+  const total=CARDS.length;
+  // everCorrect は 2026-08-06 から。それより前の正解は reps / mastered に残っているので一緒に数える
+  const ok=r=>r&&(r.everCorrect||r.mastered||r.reps>0);
+  const done=CARDS.reduce((n,c)=>n+(ok(state.reviews[c.id])?1:0),0);
+  const pct=total?Math.floor(done*100/total):0;
+  $('progDone').textContent=done;
+  $('progTotal').textContent=total;
+  $('progBar').style.width=pct+"%";
+  $('progNote').textContent = !total ? "" : done>=total ? "全問正解！あとは復習でマスターをふやそう"
+    : done===0 ? "まずは今日の30問から。正解した問題がここにたまっていくよ"
+    : pct+"%　あと"+(total-done)+"問で全問正解";
 }
 
 // ホーム上部の称号コレクション：獲得＝カラーで光る／未獲得＝グレー の2状態だけ
@@ -2525,8 +2569,41 @@ function finishSession(){
     : (session.comp==="DAILY30" ? `今日の30問 クリア！` : `おつかれさま！`);
   // 今日の30問は1日1回なので「もう一セットやる」を隠す（押しても警告が出るだけだった）
   $('againBtn').style.display = session.comp==="DAILY30" ? "none" : "";
+  renderNextReasons();
   show('done');
 }
+/* 解き終わった画面に「次に開く理由」を出す（外部版のみ・2026-12-15）。
+   外部版はニックネームだけの登録で、メールも通知も無い。1週だけで止まる人が大半だったので、
+   来たときに次に来る理由（連続記録・たまった復習・今週のランキングのしめきり）を置いて帰ってもらう。 */
+function weekLeftText(){
+  const d=new Date(Date.now()+9*3600e3).getUTCDay(); // 日本時間の曜日（ランキングの週は月曜はじまり・日本時間）
+  return d===0 ? "今日（日曜）で しめきり" : "日曜で しめきり（あと"+(8-d)+"日）";
+}
+function renderNextReasons(){
+  const box=$('dNext');
+  if(TENANT!=="public"||!state){box.style.display="none";return;}
+  const items=[];
+  if(state.daily30Date===todayStr())items.push("🔥 明日も「今日の30問」をやると "+(state.streak+1)+"日連続");
+  else items.push("📅 「今日の30問」がまだだよ。やると🔥連続がのびる");
+  const nrev=reviewCards().length;
+  if(nrev)items.push("🔁 まちがえた "+nrev+"問が 復習モードに たまっているよ");
+  if(state.online)items.push("🏆 今週のランキングは "+weekLeftText()+"。いま "+((state.weekScore||0)+(state.weekPending||0))+"ポイント");
+  else if(state.guest)items.push("🏆 登録すると 今週のランキングに 出られるよ（ホームの「登録する」から）");
+  const ul=$('dNextList'); ul.innerHTML="";
+  items.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+  // ホーム画面に追加の案内：ホーム画面から開いている人と、×で閉じた人には出さない
+  let standalone=false;
+  try{standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const a2=$('dA2hs');
+  if(!standalone&&!state.a2hsHide){
+    $('dA2hsText').textContent="ホーム画面に追加しておくと、次からすぐ開けるよ（"
+      +(ios?"Safari の共有ボタン →「ホーム画面に追加」":"ブラウザのメニュー →「ホーム画面に追加」")+"）";
+    a2.style.display="";
+  }else a2.style.display="none";
+  box.style.display="";
+}
+$('dA2hsX').onclick=()=>{ if(state){state.a2hsHide=true;saveState();} $('dA2hs').style.display="none"; };
 $('backHome').onclick=()=>{renderHome();show('home');};
 $('againBtn').onclick=()=>{startQuiz(session.comp);};
 
