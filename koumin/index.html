@@ -652,7 +652,7 @@
     <div class="qtop"><button id="seikaBack" aria-label="ホームへ戻る">✕</button><h2>学習成果</h2></div>
     <div class="sk-tabs" id="seikaTabs"></div>
     <div class="sk-sum">
-      <div><span id="seikaNLabel">解いた問題</span><b id="seikaN">0</b></div>
+      <div><span id="seikaNLabel">解いた回数</span><b id="seikaN">0</b></div>
       <div>正解<b id="seikaOk">0</b></div>
       <div>正答率<b id="seikaRate">-</b></div>
     </div>
@@ -661,21 +661,21 @@
       <div class="sk-h">日ごとの問題数<span id="seikaDaysMax"></span></div>
       <div class="sk-days" id="seikaDays"></div>
       <div class="sk-dlab" id="seikaDaysLab"></div>
-      <div class="sk-leg"><i></i>正解<u></u>まちがい</div>
+      <div class="sk-leg"><i></i>正解<u></u>不正解</div>
     </div>
     <div class="sk-sum" id="seikaTwo">
       <div>覚えた問題<b id="seikaMastered">0</b></div>
-      <div>まだ あやしい問題<b id="seikaShaky">0</b></div>
+      <div>まだあやしい問題<b id="seikaShaky">0</b></div>
     </div>
     <div class="sk-box" id="seikaGroupBox">
       <div class="sk-h"><span id="seikaGroupH" style="font-size:15px;font-weight:700;color:var(--ink)"></span><span id="seikaGroupSub"></span></div>
       <div id="seikaGroups"></div>
     </div>
     <div class="sk-box" id="seikaWrongBox">
-      <div class="sk-h">まだ あやしい問題<span>さいごに まちがえたまま</span></div>
+      <div class="sk-h">まだあやしい問題<span>最後に間違えたまま</span></div>
       <div id="seikaWrong"></div>
     </div>
-    <button class="btn" id="seikaRetry">まちがえた問題を もう一度</button>
+    <button class="btn" id="seikaRetry">間違えた問題をもう一度</button>
   </section>
 
   <!-- 結果のシェア：共有メニューが使えないとき -->
@@ -2340,10 +2340,23 @@ function kkLoad(){ try{const h=JSON.parse(localStorage.getItem(kkKey())||"null")
 function kkRecord(id,ok){
   try{const h=kkLoad(), r=h.r[id]||{n:0,ok:0}; r.n++; if(ok)r.ok++; r.last=ok?1:0; r.t=Date.now(); h.r[id]=r; localStorage.setItem(kkKey(),JSON.stringify(h));}catch(e){}
 }
+// 登録しないで付けた○×を、登録した名前の記録へ移す（mergeGuestInto から呼ぶ）。同じ問題は新しいほうを残す
+function kkMergeGuest(st){
+  try{
+    const gk=LS_KK+"_"+GUEST_N+"_"+GUEST_P, raw=localStorage.getItem(gk); if(!raw)return;
+    const g=JSON.parse(raw); if(!g||!g.r||typeof g.r!=="object")return;
+    const uk=LS_KK+"_"+st.nick+"_"+st.pin;
+    let h=null; try{h=JSON.parse(localStorage.getItem(uk)||"null");}catch(e){}
+    if(!h||!h.r||typeof h.r!=="object")h={v:1,r:{}};
+    for(const id in g.r){ const a=h.r[id], b=g.r[id]; if(!a||(b&&(b.t||0)>(a.t||0)))h.r[id]=b; }
+    localStorage.setItem(uk,JSON.stringify(h));
+    localStorage.removeItem(gk);
+  }catch(e){}
+}
 async function loadKakomon(){
   if(KAKOMON||kakomonTried||!["chiri","rekishi","koumin"].includes(SUBJECT))return;
   kakomonTried=true;
-  try{const res=await fetch("../kakomon_"+SUBJECT+".json",{cache:"no-cache"}); if(res.ok){const j=await res.json(); if(j&&j.q&&j.s)KAKOMON=j;}}catch(e){}
+  try{const res=await fetch("../kakomon_"+SUBJECT+".json",{cache:"no-cache"}); if(res.ok){const j=await res.json(); if(j&&j.q&&j.s)KAKOMON=j;}}catch(e){kakomonTried=false;}
   if(state&&KAKOMON)renderKakomon();
 }
 function kakomonIds(){ // 選んだ学校の過去問（学校をまたいで重なる問題は1回だけ）
@@ -2406,7 +2419,7 @@ function kkMark(ok){
   $('kkProg').style.width="100%";
   $('kkDTotal').textContent=kk.queue.length; $('kkDOk').textContent=kk.ok;
   const ng=kk.queue.length-kk.ok;
-  $('kkDMsg').textContent=ng?("×だった "+ng+"問は、次のセットで もう一度出るよ。"):"ぜんぶ できたね！";
+  $('kkDMsg').textContent=ng?("×だった "+ng+"問は、まだの問題が終わったら もう一度出るよ。"):"ぜんぶ できたね！";
   $('kkPlay').style.display="none"; $('kkDone').style.display="flex";
   window.scrollTo(0,0);
 }
@@ -2465,6 +2478,7 @@ function mergeGuestInto(st){
     st.review=Array.from(new Set([...(st.review||[]),...(g.review||[])]));
   }
   histMergeGuest(st);
+  kkMergeGuest(st);
   try{localStorage.removeItem(userKey(GUEST_N,GUEST_P));}catch(e){}
 }
 $('guestBtn').onclick=()=>startGuest();
@@ -2598,7 +2612,7 @@ window.addEventListener('pagehide',()=>{ alogFlush(); });
 /* ===== 学習成果（2026-12-23）=====
    期間をえらんで、解いた数・正解・分野ごとのでき・まだ あやしい問題を見る画面。
    日ごとの記録は state に混ぜず別キーに置く（save_progress の 300KB 上限を守る。解答ログと同じ考え方）。
-   入るのは、この端末で解いた分だけ。「ぜんぶ」は今までどおりの state.reviews から出すので、前からの分も見える。
+   入るのは、この端末で解いた分だけ。「全期間」は今までどおりの state.reviews から出すので、前からの分も見える。
    記録の形: {v:1, d:{"2026-12-23":["+問題ID","-問題ID",…]}}（+ 正解 / - まちがい。解いた順） */
 const LS_HIST = LS_CARDS.replace(/_cards$/, "_hist");
 const HIST_DAYS = 400; // これより古い日は捨てる
@@ -2613,7 +2627,7 @@ function histLoad(n,p){
 function histSave(h,n,p){
   const ks=Object.keys(h.d);
   if(ks.length>HIST_DAYS) ks.sort((a,b)=>dayGap(b,a)).slice(0,ks.length-HIST_DAYS).forEach(k=>delete h.d[k]);
-  try{localStorage.setItem(histKeyOf(n,p),JSON.stringify(h));}catch(e){}
+  try{localStorage.setItem(histKeyOf(n,p),JSON.stringify(h));return true;}catch(e){return false;}
 }
 function histPush(id,correct){
   if(!state)return;
@@ -2631,12 +2645,11 @@ function histMergeGuest(st){
     const g=histLoad(GUEST_N,GUEST_P); if(!Object.keys(g.d).length)return;
     const h=histLoad(st.nick,st.pin);
     for(const k in g.d) if(Array.isArray(g.d[k])) h.d[k]=(Array.isArray(h.d[k])?h.d[k]:[]).concat(g.d[k]);
-    histSave(h,st.nick,st.pin);
-    localStorage.removeItem(gk);
+    if(histSave(h,st.nick,st.pin))localStorage.removeItem(gk); // 保存できなかったときは、元の記録を消さない
   }catch(e){}
 }
 
-const SEIKA_TABS=[[1,"今日"],[7,"7日"],[30,"30日"],[0,"ぜんぶ"]];
+const SEIKA_TABS=[[1,"今日"],[7,"7日"],[30,"30日"],[0,"全期間"]];
 const SEIKA_LIST=5;   // まだ あやしい問題を はじめに出す数
 let seikaPeriod=7, seikaMore=false, seikaIds=[];
 function seikaDayKey(d){ return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
@@ -2650,9 +2663,11 @@ function seikaCalc(p){
   const first=Object.keys(h.d).sort((a,b)=>dayGap(b,a))[0];
   if(first){const a=first.split("-");R.since=(+a[1])+"月"+(+a[2])+"日";}
   if(p===0){
-    // ぜんぶ：これまでの積み上げ（state）から。分野は「覚えた数 / 問題数」
+    // 全期間：これまでの積み上げ（state）から。分野は「覚えた数 / 問題数」
     R.n=state.accTotal||0; R.ok=state.accCorrect||0;
-    CARDS.forEach(c=>{const r=state.reviews[c.id]; if(!r)return; if(r.mastered)R.mastered++; else if((r.wrong||0)>0)R.shaky.push(c);});
+    const lastAll=new Map();
+    Object.keys(h.d).sort((a,b)=>dayGap(b,a)).forEach(k=>(Array.isArray(h.d[k])?h.d[k]:[]).forEach(e=>lastAll.set(String(e).slice(1),String(e)[0]==="+")));
+    CARDS.forEach(c=>{const r=state.reviews[c.id]; if(!r)return; if(r.mastered)R.mastered++; else if((r.wrong||0)>0&&lastAll.get(c.id)!==true)R.shaky.push(c);});
     act.forEach(b=>{
       const g=CARDS.filter(c=>inG(c,b)); if(!g.some(c=>state.reviews[c.id]))return;
       const m=g.filter(c=>state.reviews[c.id]&&state.reviews[c.id].mastered).length;
@@ -2692,13 +2707,13 @@ function renderSeika(){
     b.onclick=()=>{seikaPeriod=p;seikaMore=false;renderSeika();};
     tabs.appendChild(b);
   });
-  $('seikaNLabel').textContent=all?"解いた回数":"解いた問題";
+  $('seikaNLabel').textContent="解いた回数";
   $('seikaN').textContent=R.n;
   $('seikaOk').textContent=R.ok;
   $('seikaRate').textContent=R.n?Math.round(R.ok*100/R.n)+"%":"-";
   // 日ごとの記録は入れた日からしか無いので、いつからの分かを1行だけ書く
   $('seikaNote').textContent = all ? ""
-    : !R.since ? "日ごとの記録は、これから たまっていくよ。前からの分は「ぜんぶ」で見られるよ。"
+    : !R.since ? "日ごとの記録は、これからたまっていくよ。前からの分は「全期間」で見られるよ。"
     : "日ごとの記録は "+R.since+" から。この端末で解いた分だよ。";
   // 日ごとの棒（7日・30日だけ）
   const showDays=!all&&seikaPeriod>1&&R.n>0;
@@ -2716,7 +2731,7 @@ function renderSeika(){
       }
       box.appendChild(col);
     });
-    $('seikaDaysMax').textContent="いちばん多い日 "+max+"問";
+    $('seikaDaysMax').textContent="一番多い日 "+max+"問";
     const lab=$('seikaDaysLab'); lab.innerHTML="";
     [R.days[0],R.days[R.days.length-1]].forEach(d=>{const s=document.createElement('span');s.textContent=d.label;lab.appendChild(s);});
     $('seikaDaysBox').setAttribute('aria-label',R.days.filter(d=>d.n).map(d=>d.label+" "+d.n+"問").join("、"));
@@ -2749,17 +2764,17 @@ function renderSeika(){
   });
   if(!seikaMore&&R.shaky.length>SEIKA_LIST){
     const m=document.createElement('button'); m.type="button"; m.className="sk-more";
-    m.textContent="のこり"+(R.shaky.length-SEIKA_LIST)+"問も見る";
+    m.textContent="残り"+(R.shaky.length-SEIKA_LIST)+"問も見る";
     m.onclick=()=>{seikaMore=true;renderSeika();};
     wb.appendChild(m);
   }
   seikaIds=R.shaky.slice(0,DAILY_GOAL).map(c=>c.id);
   const rb=$('seikaRetry');
   rb.style.display=seikaIds.length?"":"none";
-  rb.textContent="まちがえた問題を もう一度（"+seikaIds.length+"問）";
+  rb.textContent="間違えた問題をもう一度（"+seikaIds.length+"問）";
 }
 $('modeSeika').onclick=()=>{
-  // 直近7日に記録が無ければ「ぜんぶ」から見せる（入れたばかりの日に、空の画面を出さない）
+  // 直近7日に記録が無ければ「全期間」から見せる（入れたばかりの日に、空の画面を出さない）
   const h=histLoad(); let has=false;
   for(let i=0;i<7;i++){const d=new Date(); d.setDate(d.getDate()-i); if((h.d[seikaDayKey(d)]||[]).length){has=true;break;}}
   seikaPeriod=has?7:0; seikaMore=false;
