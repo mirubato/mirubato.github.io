@@ -139,6 +139,25 @@
   .feedback.good .ft{color:var(--ok)}
   .feedback.bad .ft{color:var(--wrong)}
   .feedback .fn{font-size:14px;color:var(--ink);line-height:1.6}
+  /* 過去問にチャレンジ（答えを見て自分で○×） */
+  #kakomon .kk-item{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:13px 16px;font-size:16px;font-weight:700;margin-bottom:10px}
+  #kakomon .kk-fig{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #kakomon .qimg{max-height:none;width:100%}
+  #kakomon .qimg.wide{width:660px;max-width:none}
+  #kakomon .kk-hint{font-size:13px;color:var(--ink-soft);margin-top:10px;line-height:1.6}
+  #kakomon .feedback.kk{background:var(--card);border:2px solid var(--line)}
+  #kakomon .feedback.kk .ft{color:var(--ink)}
+  #kakomon .feedback.kk ol{margin:4px 0 8px;padding-left:24px;font-weight:700}
+  #kakomon .kk-point{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--paper);font-size:13px}
+  #kakomon .kk-self{display:flex;gap:10px}
+  #kakomon .kk-self .btn{flex:1}
+  #kakomon .kk-ask{font-size:13px;color:var(--ink-soft);text-align:center}
+  #kkDone{flex:1;display:flex;flex-direction:column;gap:14px;text-align:center;justify-content:center}
+  #kkDone .big{font-size:72px;line-height:1}
+  #kkDone h2{font-size:26px;margin:0}
+  #kkDone .reward{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;display:flex;justify-content:space-around}
+  #kkDone .reward div{font-size:13px;color:var(--ink-soft)}
+  #kkDone .reward b{display:block;font-size:26px;color:var(--ink);margin-top:2px}
   .qfoot{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:8px}
   .linkbtn{background:none;border:none;color:var(--ink-soft);font-size:13px;font-family:inherit;
     cursor:pointer;text-decoration:underline;padding:4px}
@@ -158,6 +177,49 @@
   #done .a2hs span{flex:1}
   #done .a2hs button{border:0;background:none;color:var(--ink-soft);font-size:15px;line-height:1;padding:6px 8px;margin:-6px -8px 0 0;cursor:pointer}
   .xp-pop{color:var(--gold);font-weight:800}
+  /* 学習成果（2026-12-23）。影なし・1px線。数字は桁をそろえる */
+  #seika{gap:12px}
+  #seika .qtop{margin-bottom:0}
+  #seika h2{margin:0;font-size:22px}
+  .sk-tabs{display:flex;gap:6px}
+  .sk-tabs button{flex:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;font:inherit;font-size:15px;font-weight:700;color:var(--ink-soft);cursor:pointer}
+  .sk-tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .sk-sum{display:flex;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 4px}
+  .sk-sum div{flex:1;text-align:center;font-size:13px;color:var(--ink-soft)}
+  .sk-sum div+div{border-left:1px solid var(--line)}
+  .sk-sum b{display:block;font-size:28px;line-height:1.3;color:var(--ink);font-variant-numeric:tabular-nums}
+  .sk-note{font-size:13px;color:var(--ink-soft);line-height:1.7}
+  .sk-note:empty{display:none}
+  .sk-box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px}
+  .sk-h{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .sk-h span{font-size:13px;font-weight:400;color:var(--ink-soft)}
+  .sk-days{display:flex;align-items:flex-end;gap:2px;height:72px}
+  .sk-days .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0}
+  .sk-days .col i{display:block;background:var(--green)}
+  .sk-days .col u{display:block;background:#b9b2a2}
+  .sk-days .col.zero::after{content:"";display:block;height:1px;background:var(--line)}
+  .sk-dlab{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);margin-top:4px;font-variant-numeric:tabular-nums}
+  .sk-leg{font-size:13px;color:var(--ink-soft);margin-top:6px}
+  .sk-leg i,.sk-leg u{display:inline-block;width:10px;height:10px;margin:0 4px 0 0;vertical-align:-1px}
+  .sk-leg i{background:var(--green)} .sk-leg u{background:#b9b2a2;margin-left:12px}
+  .sk-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;min-height:36px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+  .sk-row:first-child{border-top:0}
+  .sk-row .v{font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sk-row .v b{font-size:15px;color:var(--ink)}
+  .sk-row .bar{grid-column:1/3;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+  .sk-row .bar i{display:block;height:100%;background:var(--green)}
+  .sk-q{padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.7}
+  .sk-q:first-child{border-top:0}
+  .sk-q .a{display:block;font-size:13px;color:var(--ink-soft)}
+  .sk-q .a b{color:var(--ink)}
+  .sk-more{display:block;width:100%;min-height:44px;margin-top:4px;background:none;border:0;border-top:1px solid var(--line);font:inherit;font-size:15px;color:var(--ink-soft);text-decoration:underline;cursor:pointer}
+  .sk-empty{font-size:15px;color:var(--ink-soft);line-height:1.7}
+  /* 結果のシェア（外部版のみ）。共有メニューが使えない環境で出す */
+  #shareOverlay{display:none;position:fixed;inset:0;background:rgba(42,39,35,.5);z-index:90;align-items:center;justify-content:center;padding:16px}
+  #shareOverlay .sh-card{width:100%;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  #shareImg{width:60%;max-width:220px;border:1px solid var(--line);border-radius:8px}
+  .sh-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+  .sh-row a{min-height:44px;line-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}
   /* 取り込み画面 */
   #import{gap:14px}
   #import h2{margin:0;font-size:22px}
@@ -380,6 +442,10 @@
         <span class="mc-emoji">🎯</span>
         <span class="mc-body"><span class="mc-title">志望校でよく出る問題</span><span class="mc-desc">志望校をえらぶと、その学校の出題に合わせた問題を出すよ</span></span>
       </button>
+      <button class="mode-card" id="modeKakomon" style="display:none">
+        <span class="mc-emoji">📝</span>
+        <span class="mc-body"><span class="mc-title">志望校の過去問にチャレンジ <span id="kakomonCount" class="rev-badge"></span></span><span class="mc-desc" id="kakomonDesc">入試で問われた知識をもとに作った問題だよ（実際の過去問そのものではないよ）。答えを見て、自分で○×をつけるよ</span></span>
+      </button>
       <button class="link-btn" id="shibouEdit" style="display:none">志望校を変える</button>
       <button class="mode-card" id="modeDaily">
         <span class="mc-emoji" id="modeDailyEmoji">📅</span>
@@ -392,6 +458,10 @@
       <button class="mode-card" id="modeNigate" style="display:none">
         <span class="mc-emoji">💪</span>
         <span class="mc-body"><span class="mc-title">苦手モード <span id="nigateCount" class="rev-badge"></span></span><span class="mc-desc">2回以上まちがえた問題だけ。マスターすると消えるよ</span></span>
+      </button>
+      <button class="mode-card" id="modeSeika">
+        <span class="mc-emoji">📊</span>
+        <span class="mc-body"><span class="mc-title">学習成果を見る</span><span class="mc-desc">期間をえらんで、解いた数・まちがえた所・覚えた所をたしかめる</span></span>
       </button>
       <button class="mode-card" id="modeRank">
         <span class="mc-emoji">🏆</span>
@@ -468,6 +538,7 @@
     </div>
     <button class="btn" id="backHome">ホームへ戻る</button>
     <button class="btn secondary" id="againBtn">もう一セットやる</button>
+    <button class="btn secondary" id="dShareBtn" style="display:none">結果をシェア</button>
   </section>
 
   <!-- 取り込み -->
@@ -489,6 +560,48 @@
     <p class="hint" style="margin:2px 0 4px">分野を選んで、まだマスターしていない問題に挑戦！</p>
     <h3 class="pick-h">🏅 分野で選ぶ</h3>
     <div class="pick-grid" id="pickCat"></div>
+  </section>
+
+  <!-- 過去問にチャレンジ（志望校を選んだときだけ。答えを見て自分で○×。XP・ランキング・復習の記録には入れない） -->
+  <section id="kakomon" class="screen">
+    <div class="qtop">
+      <button id="kkQuit" aria-label="やめる">✕</button>
+      <div class="qbar"><i id="kkProg"></i></div>
+      <div class="qcount" id="kkCount"></div>
+    </div>
+    <div id="kkPlay" style="flex:1;display:flex;flex-direction:column">
+      <div class="stage-pill" id="kkPill"></div>
+      <div class="kk-ask" id="kkNote" style="margin-bottom:8px">入試で問われた知識をもとに デルバトが作った問題です。実際の過去問そのものではありません。</div>
+      <div class="qcard">
+        <span class="qtag" id="kkTag" style="background:var(--ink-soft)">過去問の知識</span>
+        <div class="kk-fig"><img id="kkImg" class="qimg" style="display:none" alt="図"></div>
+        <div class="qtext" id="kkText"></div>
+        <div class="kk-hint" id="kkHint"></div>
+      </div>
+      <div id="kkItems"></div>
+      <div class="feedback kk" id="kkFb">
+        <div class="ft">答え</div>
+        <div class="fn" id="kkAns"></div>
+      </div>
+      <div class="qfoot">
+        <button class="btn" id="kkShow">答えを見る</button>
+        <div id="kkSelf" style="display:none">
+          <div class="kk-ask">自分の答えと くらべて、どちらかを押してね</div>
+          <div class="kk-self" style="margin-top:8px"><button class="btn" id="kkOk">○ できた</button><button class="btn secondary" id="kkNg">× できなかった</button></div>
+        </div>
+      </div>
+    </div>
+    <div id="kkDone" style="display:none">
+      <div class="big">📝</div>
+      <h2>おつかれさま！</h2>
+      <div class="reward">
+        <div>解いた問題<b id="kkDTotal">0</b></div>
+        <div>できた<b id="kkDOk">0</b></div>
+      </div>
+      <div class="kk-ask" id="kkDMsg"></div>
+      <button class="btn" id="kkHome">ホームへ戻る</button>
+      <button class="btn secondary" id="kkAgain">もう一セットやる</button>
+    </div>
   </section>
 
   <!-- 志望校えらび -->
@@ -531,6 +644,50 @@
     <div class="badge-sum" id="badgeSum"></div>
     <div class="badge-grid" id="badgeGrid"></div>
   </section>
+
+  <!-- 学習成果 -->
+  <section id="seika" class="screen">
+    <div class="qtop"><button id="seikaBack" aria-label="ホームへ戻る">✕</button><h2>学習成果</h2></div>
+    <div class="sk-tabs" id="seikaTabs"></div>
+    <div class="sk-sum">
+      <div><span id="seikaNLabel">解いた問題</span><b id="seikaN">0</b></div>
+      <div>正解<b id="seikaOk">0</b></div>
+      <div>正答率<b id="seikaRate">-</b></div>
+    </div>
+    <div class="sk-note" id="seikaNote"></div>
+    <div class="sk-box" id="seikaDaysBox">
+      <div class="sk-h">日ごとの問題数<span id="seikaDaysMax"></span></div>
+      <div class="sk-days" id="seikaDays"></div>
+      <div class="sk-dlab" id="seikaDaysLab"></div>
+      <div class="sk-leg"><i></i>正解<u></u>まちがい</div>
+    </div>
+    <div class="sk-sum" id="seikaTwo">
+      <div>覚えた問題<b id="seikaMastered">0</b></div>
+      <div>まだ あやしい問題<b id="seikaShaky">0</b></div>
+    </div>
+    <div class="sk-box" id="seikaGroupBox">
+      <div class="sk-h"><span id="seikaGroupH" style="font-size:15px;font-weight:700;color:var(--ink)"></span><span id="seikaGroupSub"></span></div>
+      <div id="seikaGroups"></div>
+    </div>
+    <div class="sk-box" id="seikaWrongBox">
+      <div class="sk-h">まだ あやしい問題<span>さいごに まちがえたまま</span></div>
+      <div id="seikaWrong"></div>
+    </div>
+    <button class="btn" id="seikaRetry">まちがえた問題を もう一度</button>
+  </section>
+
+  <!-- 結果のシェア：共有メニューが使えないとき -->
+  <div id="shareOverlay">
+    <div class="sh-card">
+      <img id="shareImg" alt="結果の画像" hidden>
+      <div class="sh-row">
+        <a id="shareX" target="_blank" rel="noopener">X にポスト</a>
+        <a id="shareLine" target="_blank" rel="noopener">LINE で送る</a>
+        <a id="shareSave" download="derubato.jpg" hidden>画像を保存</a>
+      </div>
+      <button class="btn secondary" id="shareClose">とじる</button>
+    </div>
+  </div>
 
   <footer id="appFooter"></footer><!-- applyBrand() が APP_TEXT.footer と BRAND.operator / contact から描画する -->
 </div>
@@ -1941,7 +2098,7 @@ $('loginBtn').onclick=async()=>{
             ? await rpc('register_public',{p_nick:n,p_number:p,p_src:takeSrc()})
             : await rpc('register_player',{p_nick:n,p_number:p,p_campus:campus});
           if(!r.ok){$('loginMsg').textContent=REG_ERR[r.reason]||"登録できませんでした";clearSharedIfMatches(n,p);return;}
-          clearSrc(); // 登録できたら流入元は役目を終える
+          gevReg(); clearSrc(); // 登録できたら流入元は役目を終える
           r.week_score=0; newReg=true;
         }else if(!r.ok&&r.reason==='locked'){
           // v8.1: 番号の照合に10回続けて失敗したので15分ロック中（両テナント共通）。
@@ -2172,7 +2329,7 @@ function cardInGroup(c,comp){
   if(comp==="ALL")return true;
   if(comp.startsWith("R:"))return c.region===comp.slice(2);
   if(comp.startsWith("B:"))return c.badgeCat===comp.slice(2);
-  if(comp.startsWith("Q:"))return comp.slice(2).split(",").indexOf(c.id)>=0;
+  if(comp.startsWith("Q:")||comp.startsWith("X:"))return comp.slice(2).split(",").indexOf(c.id)>=0;
   return c.comp===comp;
 }
 function dueCards(comp){
@@ -2236,6 +2393,9 @@ function startQuiz(comp){
     if(pool.length===0){alert("志望校でよく出る問題は ぜんぶマスター済み！すごい！🎉");return;}
   }else if(comp==="NIGATE"){
     pool=nigateCards().slice(0,DAILY_GOAL);
+  }else if(comp&&comp.startsWith("X:")){
+    // 学習成果の「まちがえた問題を もう一度」：えらばれた問題をそのまま出す（解答ログ上は deck 扱い）
+    pool=CARDS.filter(c=>cardInGroup(c,comp));
   }else{
     pool=dueCards(comp);
     if(pool.length===0)pool=CARDS.filter(c=>cardInGroup(c,comp));
@@ -2435,9 +2595,11 @@ function judge(correct){
   const firstCorrect = correct && !(state.reviews[c.id] && state.reviews[c.id].everCorrect);
   const isDaily = session.comp==="DAILY30";
   schedule(c.id,correct);
+  histPush(c.id,correct); // 学習成果の日ごとの記録（別キー。失敗しても学習は止めない）
   // 解答ログ（分析用）。schedule＝復習判定には触れず、別キューに1件積むだけ。
   // 送信は await しない：ログの成否で答え合わせの表示を待たせない
   alogPush(c.id,correct,stage,alogElapsed(),alogMode());
+  gevAnswer(); // ゲスト利用の計測（回数だけ。SQL v8.6）
   if(ALOG_ON&&alogLoad().length>=5)alogFlush();
   state.accTotal++;
   if(correct){
@@ -2527,6 +2689,7 @@ function finishSession(){
   // 今日の30問は1日1回なので「もう一セットやる」を隠す（押しても警告が出るだけだった）
   $('againBtn').style.display = session.comp==="DAILY30" ? "none" : "";
   renderNextReasons();
+  setupDoneShare();
   show('done');
 }
 /* 解き終わった画面に「次に開く理由」を出す（外部版のみ・2026-12-15）。
@@ -2880,7 +3043,8 @@ function shibouPool(){
   if(pool.length<DAILY_GOAL) pool.push(...pick(shibouCards(),DAILY_GOAL-pool.length,taken));
   return shuffle(pool);
 }
-function renderShibou(){
+function renderShibou(){ renderShibouCore(); renderKakomon(); }
+function renderShibouCore(){
   const card=$('modeShibou'), hint=$('shibouHint');
   if(!shibouSubj()||!SHIBOU){card.style.display="none";hint.style.display="none";$('shibouEdit').style.display="none";return;}
   SHIBOU_SCHOOLS=shibouSchoolIds().filter(shibouHas);
@@ -2896,11 +3060,128 @@ function renderShibou(){
   $('shibouCount').textContent=left?("過去問の知識 あと"+left+"問"):"";
   card.style.display=""; hint.style.display="none";
 }
+/* 過去問にチャレンジ（2026-12-24）。志望校を選んだときだけ出す。4択に合わない過去問（用語を書く・○×・記述・選ぶ・並べかえ）を
+   「答えを見て自分で○×」で解く。データは ../kakomon_<教科>.json（build_kakomon.py が過去問ストックから作る）。
+   ファイルが無ければ入口を出さない（ストックは下書きで、公開は別に決める）。
+   記録は state の外の別キー（<教科>_kakomon_<名前>_<番号>）に、この端末だけで持つ。自分で付ける○×なので、
+   XP・ランキング・復習の判定（state.reviews）・解答ログには入れない。 */
+let KAKOMON=null, kakomonTried=false, kk=null;
+const LS_KK = LS_CARDS.replace(/_cards$/, "_kakomon");
+const KK_LABEL={yougo:"ことばで答える問題",seigo:"○か×かを考える問題",kijutsu:"文で説明する問題",sentaku:"えらぶ問題",narabe:"並べかえる問題"};
+const KK_HINT={yougo:"頭の中で答えを決めてから（紙に書いてもいいよ）、答えを見よう。",seigo:"正しければ○、まちがっていれば×。決めてから答えを見よう。",
+  kijutsu:"紙に書くか、声に出して説明してから、答えを見よう。",sentaku:"ひとつ えらんでから、答えを見よう。",narabe:"順番を決めてから、答えを見よう。"};
+function kkKey(){ return LS_KK+"_"+state.nick+"_"+state.pin; }
+function kkLoad(){ try{const h=JSON.parse(localStorage.getItem(kkKey())||"null"); if(h&&h.r&&typeof h.r==="object")return h;}catch(e){} return {v:1,r:{}}; }
+function kkRecord(id,ok){
+  try{const h=kkLoad(), r=h.r[id]||{n:0,ok:0}; r.n++; if(ok)r.ok++; r.last=ok?1:0; r.t=Date.now(); h.r[id]=r; localStorage.setItem(kkKey(),JSON.stringify(h));}catch(e){}
+}
+async function loadKakomon(){
+  if(KAKOMON||kakomonTried||!["chiri","rekishi","koumin"].includes(SUBJECT))return;
+  kakomonTried=true;
+  try{const res=await fetch("../kakomon_"+SUBJECT+".json",{cache:"no-cache"}); if(res.ok){const j=await res.json(); if(j&&j.q&&j.s)KAKOMON=j;}}catch(e){}
+  if(state&&KAKOMON)renderKakomon();
+}
+function kakomonIds(){ // 選んだ学校の過去問（学校をまたいで重なる問題は1回だけ）
+  if(!KAKOMON)return [];
+  const seen=new Set(), out=[];
+  SHIBOU_SCHOOLS.forEach(sid=>(KAKOMON.s[sid]||[]).forEach(id=>{ if(KAKOMON.q[id]&&!seen.has(id)){seen.add(id);out.push(id);} }));
+  return out;
+}
+function renderKakomon(){
+  const card=$('modeKakomon');
+  if(!SHIBOU_SCHOOLS.length){card.style.display="none";return;}
+  if(!KAKOMON){card.style.display="none";loadKakomon();return;} // 志望校を選んだ人だけ読みこむ
+  const ids=kakomonIds();
+  if(!ids.length){card.style.display="none";return;}
+  const r=kkLoad().r, left=ids.filter(id=>!(r[id]&&r[id].last)).length;
+  $('kakomonCount').textContent=left?("あと"+left+"問"):"ぜんぶ ○";
+  card.style.display="";
+}
+function startKakomon(){
+  const ids=kakomonIds(); if(!ids.length)return;
+  const r=kkLoad().r;
+  // まだ解いていない → 前回×だった → 前回○だった（古い順）の順に、10問
+  const fresh=shuffle(ids.filter(id=>!r[id])), ng=shuffle(ids.filter(id=>r[id]&&!r[id].last)),
+        ok=ids.filter(id=>r[id]&&r[id].last).sort((a,b)=>(r[a].t||0)-(r[b].t||0));
+  kk={queue:fresh.concat(ng,ok).slice(0,DAILY_GOAL),idx:0,ok:0};
+  $('kkPlay').style.display="flex"; $('kkDone').style.display="none";
+  renderKk(); show('kakomon');
+}
+function renderKk(){
+  const id=kk.queue[kk.idx], q=KAKOMON.q[id];
+  $('kkProg').style.width=(kk.idx/kk.queue.length*100)+"%";
+  $('kkCount').textContent=(kk.idx+1)+"/"+kk.queue.length;
+  $('kkPill').textContent=KK_LABEL[q.t]||"過去問";
+  furiInto($('kkText'),q.q);
+  // 図つきの問題（q.i）。図は kakomon_<教科>.json と同じ場所の kakomon_img/ に置く
+  const im=$('kkImg'); im.classList.remove('wide'); if(q.i){im.onload=()=>{if(im.naturalWidth>im.naturalHeight*2.2&&innerWidth<560)im.classList.add('wide');};im.src="../kakomon_img/"+q.i;im.style.display="";}else{im.removeAttribute('src');im.style.display="none";}
+  $('kkHint').textContent=KK_HINT[q.t]||"";
+  // 選択肢・並べかえるものは見せるだけ（押せない）。ストック由来のテキストなので DOM API で入れる
+  const host=$('kkItems'); host.innerHTML="";
+  if(Array.isArray(q.c)) shuffle(q.c).forEach(t=>{const d=document.createElement('div');d.className="kk-item";d.textContent=t;host.appendChild(d);});
+  $('kkFb').classList.remove('show');
+  $('kkShow').style.display=""; $('kkSelf').style.display="none";
+}
+function kkReveal(){
+  const q=KAKOMON.q[kk.queue[kk.idx]], fn=$('kkAns'); fn.innerHTML="";
+  if(q.t==="narabe"){
+    const ol=document.createElement('ol'); q.a.forEach(t=>{const li=document.createElement('li');li.textContent=t;ol.appendChild(li);}); fn.append(ol);
+  }else{
+    const b=document.createElement('b'); b.textContent=q.a; fn.append(b,document.createElement('br'));
+  }
+  if(q.p){const d=document.createElement('div');d.className="kk-point";d.textContent="ここが書けていれば○： "+q.p;fn.append(d);}
+  fn.append(q.ex||"");
+  $('kkFb').classList.add('show');
+  $('kkShow').style.display="none"; $('kkSelf').style.display="";
+}
+function kkMark(ok){
+  kkRecord(kk.queue[kk.idx],ok); if(ok)kk.ok++;
+  kk.idx++;
+  if(kk.idx<kk.queue.length){renderKk();window.scrollTo(0,0);return;}
+  $('kkProg').style.width="100%";
+  $('kkDTotal').textContent=kk.queue.length; $('kkDOk').textContent=kk.ok;
+  const ng=kk.queue.length-kk.ok;
+  $('kkDMsg').textContent=ng?("×だった "+ng+"問は、次のセットで もう一度出るよ。"):"ぜんぶ できたね！";
+  $('kkPlay').style.display="none"; $('kkDone').style.display="flex";
+  window.scrollTo(0,0);
+}
+$('modeKakomon').onclick=startKakomon;
+$('kkShow').onclick=kkReveal;
+$('kkOk').onclick=()=>kkMark(true);
+$('kkNg').onclick=()=>kkMark(false);
+$('kkQuit').onclick=$('kkHome').onclick=()=>{renderHome();show('home');};
+$('kkAgain').onclick=startKakomon;
+/* ゲスト利用の計測（外部版だけ。SQL v8.6）。登録しないで解いた人数と、そこから登録した割合を知るためのもの。
+   送るのは合図の種類・教科・流入元だけ（名前・問題・正誤は送らない）。1端末につき各1回、5教科で共通。
+   start=ゲストで開始 / q1=1問目 / q10=合計10問 / reg=ゲストで解いた端末で新規登録。
+   失敗しても学習は止めない。届かなかった合図は、次に開いたときにもう一度だけ試す。 */
+const GEV_KEY="derubato_gev";
+const gevTried={};
+function gevLoad(){try{return JSON.parse(localStorage.getItem(GEV_KEY))||{};}catch(e){return {};}}
+function gevSave(g){try{localStorage.setItem(GEV_KEY,JSON.stringify(g));}catch(e){}}
+function gevSend(ev){
+  try{
+    if(TENANT!=="public"||!ONLINE()||gevTried[ev]||gevLoad()[ev])return;
+    if(!/(^|\.)derubato\.app$/.test(location.hostname))return; // 手元の確認用サーバからは数えない
+    gevTried[ev]=1;
+    fetch(SUPABASE_URL+"/rest/v1/rpc/log_guest_event",{method:"POST",keepalive:true,
+      headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY},
+      body:JSON.stringify({p_event:ev,p_subject:SUBJECT,p_src:takeSrc()})})
+      .then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.ok){const g=gevLoad();g[ev]=1;gevSave(g);} }).catch(()=>{});
+  }catch(e){}
+}
+function gevAnswer(){
+  if(!state||!state.guest||TENANT!=="public")return;
+  const g=gevLoad(); g.n=(g.n||0)+1; gevSave(g);
+  gevSend("q1"); if(g.n>=10)gevSend("q10");
+}
+function gevReg(){ if((gevLoad().n||0)>=1)gevSend("reg"); }
 function startGuest(){
   state=loadState(GUEST_N,GUEST_P)||freshState(GUEST_N,GUEST_P);
   if(!state.badges)state.badges={};
   if(state.weekPending==null)state.weekPending=0;
   state.guest=true; state.online=false;
+  gevSend("start");
   applyUsageLogin(GUEST_N,null);
   seedReviews(); stripUrlParams();
   rolloverDay(); refreshBadges(); saveState();
@@ -2918,6 +3199,7 @@ function mergeGuestInto(st){
     for(const id in (g.reviews||{})) if(!st.reviews[id])st.reviews[id]=g.reviews[id];
     st.review=Array.from(new Set([...(st.review||[]),...(g.review||[])]));
   }
+  histMergeGuest(st);
   try{localStorage.removeItem(userKey(GUEST_N,GUEST_P));}catch(e){}
 }
 $('guestBtn').onclick=()=>startGuest();
@@ -3047,6 +3329,250 @@ async function _alogFlushBody(){
 // 離脱時のベストエフォート送信（途中でやめた分をなるべくその場で回収する）
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden')alogFlush(); });
 window.addEventListener('pagehide',()=>{ alogFlush(); });
+
+/* ===== 学習成果（2026-12-23）=====
+   期間をえらんで、解いた数・正解・分野ごとのでき・まだ あやしい問題を見る画面。
+   日ごとの記録は state に混ぜず別キーに置く（save_progress の 300KB 上限を守る。解答ログと同じ考え方）。
+   入るのは、この端末で解いた分だけ。「ぜんぶ」は今までどおりの state.reviews から出すので、前からの分も見える。
+   記録の形: {v:1, d:{"2026-12-23":["+問題ID","-問題ID",…]}}（+ 正解 / - まちがい。解いた順） */
+const LS_HIST = LS_CARDS.replace(/_cards$/, "_hist");
+const HIST_DAYS = 400; // これより古い日は捨てる
+function histKeyOf(n,p){ return LS_HIST+"_"+n+"_"+p; }
+function histLoad(n,p){
+  try{
+    const h=JSON.parse(localStorage.getItem(histKeyOf(n==null?state.nick:n,p==null?state.pin:p))||"null");
+    if(h&&h.d&&typeof h.d==="object")return h;
+  }catch(e){}
+  return {v:1,d:{}};
+}
+function histSave(h,n,p){
+  const ks=Object.keys(h.d);
+  if(ks.length>HIST_DAYS) ks.sort((a,b)=>dayGap(b,a)).slice(0,ks.length-HIST_DAYS).forEach(k=>delete h.d[k]);
+  try{localStorage.setItem(histKeyOf(n,p),JSON.stringify(h));}catch(e){}
+}
+function histPush(id,correct){
+  if(!state)return;
+  try{
+    const h=histLoad(), t=todayStr();
+    if(!Array.isArray(h.d[t]))h.d[t]=[];
+    h.d[t].push((correct?"+":"-")+id);
+    histSave(h,state.nick,state.pin);
+  }catch(e){}
+}
+// 登録しないで解いた分を、登録した名前の記録へ移す（mergeGuestInto から呼ぶ）
+function histMergeGuest(st){
+  try{
+    const gk=histKeyOf(GUEST_N,GUEST_P);
+    const g=histLoad(GUEST_N,GUEST_P); if(!Object.keys(g.d).length)return;
+    const h=histLoad(st.nick,st.pin);
+    for(const k in g.d) if(Array.isArray(g.d[k])) h.d[k]=(Array.isArray(h.d[k])?h.d[k]:[]).concat(g.d[k]);
+    histSave(h,st.nick,st.pin);
+    localStorage.removeItem(gk);
+  }catch(e){}
+}
+
+const SEIKA_TABS=[[1,"今日"],[7,"7日"],[30,"30日"],[0,"ぜんぶ"]];
+const SEIKA_LIST=5;   // まだ あやしい問題を はじめに出す数
+let seikaPeriod=7, seikaMore=false, seikaIds=[];
+function seikaDayKey(d){ return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function seikaCalc(p){
+  const byId=new Map(CARDS.map(c=>[c.id,c]));
+  const act=activeBadges();
+  const inG=(c,b)=> b.type==="region" ? c.region===b.match : c.badgeCat===b.match;
+  const wrongOf=c=>(state.reviews[c.id]&&state.reviews[c.id].wrong)||0;
+  const R={p,n:0,ok:0,days:[],groups:[],shaky:[],mastered:0,since:""};
+  const h=histLoad();
+  const first=Object.keys(h.d).sort((a,b)=>dayGap(b,a))[0];
+  if(first){const a=first.split("-");R.since=(+a[1])+"月"+(+a[2])+"日";}
+  if(p===0){
+    // ぜんぶ：これまでの積み上げ（state）から。分野は「覚えた数 / 問題数」
+    R.n=state.accTotal||0; R.ok=state.accCorrect||0;
+    CARDS.forEach(c=>{const r=state.reviews[c.id]; if(!r)return; if(r.mastered)R.mastered++; else if((r.wrong||0)>0)R.shaky.push(c);});
+    act.forEach(b=>{
+      const g=CARDS.filter(c=>inG(c,b)); if(!g.some(c=>state.reviews[c.id]))return;
+      const m=g.filter(c=>state.reviews[c.id]&&state.reviews[c.id].mastered).length;
+      R.groups.push({name:b.match,a:m,b:g.length,rate:g.length?m/g.length:0});
+    });
+  }else{
+    const last=new Map(), gs=act.map(b=>({b,n:0,ok:0}));
+    for(let i=p-1;i>=0;i--){
+      const d=new Date(); d.setDate(d.getDate()-i);
+      const ev=h.d[seikaDayKey(d)]; let n=0,ok=0;
+      (Array.isArray(ev)?ev:[]).forEach(e=>{
+        const good=String(e)[0]==="+", id=String(e).slice(1), c=byId.get(id);
+        n++; if(good)ok++;
+        if(!c)return;
+        last.set(id,good);
+        gs.forEach(g=>{ if(inG(c,g.b)){g.n++; if(good)g.ok++;} });
+      });
+      R.days.push({label:(d.getMonth()+1)+"/"+d.getDate(),n,ok});
+      R.n+=n; R.ok+=ok;
+    }
+    last.forEach((good,id)=>{
+      const c=byId.get(id), r=state.reviews[id];
+      if(!good)R.shaky.push(c); else if(r&&r.mastered)R.mastered++;
+    });
+    R.groups=gs.filter(g=>g.n>0).map(g=>({name:g.b.match,a:g.ok,b:g.n,rate:g.ok/g.n}));
+  }
+  R.shaky.sort((a,b)=>wrongOf(b)-wrongOf(a));
+  R.groups.sort((a,b)=>a.rate-b.rate||b.b-a.b); // できていない所を上に
+  return R;
+}
+function renderSeika(){
+  const R=seikaCalc(seikaPeriod), all=seikaPeriod===0;
+  const tabs=$('seikaTabs'); tabs.innerHTML="";
+  SEIKA_TABS.forEach(([p,label])=>{
+    const b=document.createElement('button'); b.type="button"; b.textContent=label;
+    if(p===seikaPeriod){b.className="on";b.setAttribute('aria-pressed','true');}
+    b.onclick=()=>{seikaPeriod=p;seikaMore=false;renderSeika();};
+    tabs.appendChild(b);
+  });
+  $('seikaNLabel').textContent=all?"解いた回数":"解いた問題";
+  $('seikaN').textContent=R.n;
+  $('seikaOk').textContent=R.ok;
+  $('seikaRate').textContent=R.n?Math.round(R.ok*100/R.n)+"%":"-";
+  // 日ごとの記録は入れた日からしか無いので、いつからの分かを1行だけ書く
+  $('seikaNote').textContent = all ? ""
+    : !R.since ? "日ごとの記録は、これから たまっていくよ。前からの分は「ぜんぶ」で見られるよ。"
+    : "日ごとの記録は "+R.since+" から。この端末で解いた分だよ。";
+  // 日ごとの棒（7日・30日だけ）
+  const showDays=!all&&seikaPeriod>1&&R.n>0;
+  $('seikaDaysBox').style.display=showDays?"":"none";
+  if(showDays){
+    const max=Math.max.apply(null,R.days.map(d=>d.n));
+    const box=$('seikaDays'); box.innerHTML="";
+    R.days.forEach(d=>{
+      const col=document.createElement('div'); col.className="col"+(d.n?"":" zero");
+      col.title=d.label+"　"+d.n+"問（正解"+d.ok+"）";
+      if(d.n){
+        const u=document.createElement('u'); u.style.height=((d.n-d.ok)*100/max)+"%";
+        const i=document.createElement('i'); i.style.height=(d.ok*100/max)+"%";
+        col.append(u,i);
+      }
+      box.appendChild(col);
+    });
+    $('seikaDaysMax').textContent="いちばん多い日 "+max+"問";
+    const lab=$('seikaDaysLab'); lab.innerHTML="";
+    [R.days[0],R.days[R.days.length-1]].forEach(d=>{const s=document.createElement('span');s.textContent=d.label;lab.appendChild(s);});
+    $('seikaDaysBox').setAttribute('aria-label',R.days.filter(d=>d.n).map(d=>d.label+" "+d.n+"問").join("、"));
+  }
+  $('seikaMastered').textContent=R.mastered;
+  $('seikaShaky').textContent=R.shaky.length;
+  // 分野ごと
+  $('seikaGroupBox').style.display=R.groups.length?"":"none";
+  $('seikaGroupH').textContent="単元ごと";
+  $('seikaGroupSub').textContent=all?"覚えた数 / 問題数":"正解 / 解いた回数";
+  const gb=$('seikaGroups'); gb.innerHTML="";
+  R.groups.forEach(g=>{
+    const row=document.createElement('div'); row.className="sk-row";
+    const nm=document.createElement('span'); nm.textContent=g.name;
+    const v=document.createElement('span'); v.className="v";
+    const pc=document.createElement('b'); pc.textContent=Math.round(g.rate*100)+"%";
+    v.append(pc,"　"+g.a+" / "+g.b);
+    const bar=document.createElement('div'); bar.className="bar";
+    const fill=document.createElement('i'); fill.style.width=Math.round(g.rate*100)+"%"; bar.appendChild(fill);
+    row.append(nm,v,bar); gb.appendChild(row);
+  });
+  // まだ あやしい問題（問題文・答えはCSV由来なので textContent で入れる）
+  const wb=$('seikaWrong'); wb.innerHTML="";
+  $('seikaWrongBox').style.display=R.shaky.length?"":"none";
+  (seikaMore?R.shaky:R.shaky.slice(0,SEIKA_LIST)).forEach(c=>{
+    const q=document.createElement('div'); q.className="sk-q"; q.textContent=stripYomi(c.q);
+    const a=document.createElement('span'); a.className="a"; a.append("答え：");
+    const b=document.createElement('b'); b.textContent=(c.a||[]).join("・"); a.appendChild(b);
+    q.appendChild(a); wb.appendChild(q);
+  });
+  if(!seikaMore&&R.shaky.length>SEIKA_LIST){
+    const m=document.createElement('button'); m.type="button"; m.className="sk-more";
+    m.textContent="のこり"+(R.shaky.length-SEIKA_LIST)+"問も見る";
+    m.onclick=()=>{seikaMore=true;renderSeika();};
+    wb.appendChild(m);
+  }
+  seikaIds=R.shaky.slice(0,DAILY_GOAL).map(c=>c.id);
+  const rb=$('seikaRetry');
+  rb.style.display=seikaIds.length?"":"none";
+  rb.textContent="まちがえた問題を もう一度（"+seikaIds.length+"問）";
+}
+$('modeSeika').onclick=()=>{
+  // 直近7日に記録が無ければ「ぜんぶ」から見せる（入れたばかりの日に、空の画面を出さない）
+  const h=histLoad(); let has=false;
+  for(let i=0;i<7;i++){const d=new Date(); d.setDate(d.getDate()-i); if((h.d[seikaDayKey(d)]||[]).length){has=true;break;}}
+  seikaPeriod=has?7:0; seikaMore=false;
+  renderSeika(); show('seika'); window.scrollTo(0,0);
+};
+$('seikaBack').onclick=()=>{renderHome();show('home');};
+$('seikaRetry').onclick=()=>{ if(seikaIds.length)startQuiz("X:"+seikaIds.join(",")); };
+
+/* ===== 結果のシェア（外部版のみ・2026-12-23）=====
+   社会クイズランナーと同じ作り：画像を先に作っておき、共有メニューへ。使えない環境では X・LINE・画像を保存。
+   名前（ニックネーム）は画像にも文にも入れない。口コミは src=share で数える。 */
+const SHARE_RESULT_URL="https://derubato.app/?src=share";
+let shareFile=null, shareMsg="", shareGen=0, shareObj="";
+function shareSubject(){ return brandText(APP_TEXT.title).replace("｜"," "); }
+function drawShareCard(o){
+  const W=1080,H=1350,c=document.createElement('canvas'),x=c.getContext('2d');
+  c.width=W;c.height=H;
+  const F='-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif';
+  x.fillStyle="#f7f8fa"; x.fillRect(0,0,W,H);
+  x.fillStyle="#ffffff"; x.strokeStyle="#e5e7eb"; x.lineWidth=3;
+  x.beginPath(); if(x.roundRect)x.roundRect(60,60,W-120,H-120,36); else x.rect(60,60,W-120,H-120); x.fill(); x.stroke();
+  x.textAlign="center";
+  const text=(t,px,y,fill,weight)=>{
+    let size=px; x.font=(weight||"bold")+" "+size+"px "+F;
+    while(x.measureText(t).width>W-220&&size>24){ size-=4; x.font=(weight||"bold")+" "+size+"px "+F; }
+    x.fillStyle=fill; x.fillText(t,W/2,y);
+  };
+  text(shareSubject(),56,210,"#1f3a5f");
+  if(o.head)text(o.head,44,300,"#666666","normal");
+  text(o.big,240,620,"#1f3a5f");
+  text(o.unit,64,740,"#1f2328");
+  (o.sub||[]).filter(Boolean).forEach((t,i)=>text(t,50,880+i*84,"#1f2328","normal"));
+  x.fillStyle="#e5e7eb"; x.fillRect(160,1060,W-320,3);
+  text("きみは 何問 いける？",60,1160,"#c9302c");
+  text("derubato.app",40,1232,"#2c5e9e","normal");
+  return c;
+}
+function sharePrepare(o,msg){
+  shareFile=null; shareMsg=msg;
+  const gen=++shareGen; // 前の回の画像が、あとから入りこまないように
+  if(shareObj){URL.revokeObjectURL(shareObj);shareObj="";}
+  $('shareImg').removeAttribute('src'); $('shareImg').hidden=true;
+  $('shareSave').removeAttribute('href'); $('shareSave').hidden=true;
+  try{
+    drawShareCard(o).toBlob(b=>{
+      if(!b||gen!==shareGen)return;
+      try{shareFile=new File([b],"derubato.jpg",{type:"image/jpeg"});}catch(e){}
+      const u=shareObj=URL.createObjectURL(b);
+      $('shareImg').src=u; $('shareSave').href=u;
+      $('shareImg').hidden=false; $('shareSave').hidden=false;
+    },"image/jpeg",0.9);
+  }catch(e){ /* 画像が作れなくても、文とリンクは送れる */ }
+  $('shareX').href="https://twitter.com/intent/tweet?text="+encodeURIComponent(msg)+"&url="+encodeURIComponent(SHARE_RESULT_URL);
+  $('shareLine').href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(SHARE_RESULT_URL)+"&text="+encodeURIComponent(msg);
+}
+function shareOpen(){
+  const alt=()=>{ $('shareOverlay').style.display="flex"; };
+  try{
+    const data=shareFile&&{files:[shareFile],text:shareMsg+" "+SHARE_RESULT_URL};
+    if(data&&navigator.canShare&&navigator.canShare(data)){
+      navigator.share(data).catch(e=>{ if(e&&e.name!=="AbortError")alt(); }); // 自分で閉じたときは何もしない
+      return;
+    }
+  }catch(e){}
+  alt();
+}
+$('shareClose').onclick=()=>{ $('shareOverlay').style.display="none"; };
+$('shareOverlay').onclick=e=>{ if(e.target===$('shareOverlay'))$('shareOverlay').style.display="none"; };
+$('dShareBtn').onclick=shareOpen;
+// 解き終わった画面のシェア（finishSession から呼ぶ）
+function setupDoneShare(){
+  const b=$('dShareBtn');
+  if(TENANT!=="public"||!session||!session.total){b.style.display="none";return;}
+  sharePrepare({head:session.comp==="DAILY30"?"今日の30問":"",big:session.correct+" / "+session.total,unit:"問 正解",
+    sub:["正答率 "+Math.round(session.correct*100/session.total)+"%",state.streak>1?"連続 "+state.streak+"日":""]},
+    shareSubject()+"で "+session.total+"問中 "+session.correct+"問 正解！ きみは何問いける？");
+  b.style.display="";
+}
 
 /* ランキング画面 */
 let rankCampus="", rankPeriod="week", rankSubject=SUBJECT;
