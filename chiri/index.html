@@ -45,6 +45,18 @@
   .btn.secondary:active{transform:translateY(3px);box-shadow:0 0 0 var(--line)}
   .guest-note{border:2px solid var(--line);border-radius:14px;background:#fff;padding:12px;font-size:13px;line-height:1.7;display:flex;flex-direction:column;gap:10px}
   .guest-note .btn{padding:10px;font-size:15px}
+  .keiko-card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;text-align:left}
+  .keiko-card h3{font-size:16px;margin:0}
+  .keiko-sub{font-size:13px;color:var(--ink-soft);margin:2px 0 8px;font-variant-numeric:tabular-nums}
+  .keiko-gist{font-size:15px;line-height:1.7;margin:0 0 10px}
+  .keiko-dom{display:grid;grid-template-columns:3em 1fr 3em;gap:8px;align-items:center;font-size:13px;margin:4px 0;font-variant-numeric:tabular-nums}
+  .keiko-dom i{display:block;height:10px;border-radius:5px;background:var(--blue)}
+  .keiko-dom b{font-weight:700;text-align:right}
+  .keiko-ax{display:flex;gap:8px;margin:12px 0 4px}
+  .keiko-ax div{flex:1;border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;font-size:12px;color:var(--ink-soft)}
+  .keiko-ax b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .keiko-list{font-size:13px;line-height:1.7;margin:8px 0 0;color:var(--ink)}
+  .keiko-list span{color:var(--ink-soft)}
   .link-btn{background:none;border:none;color:var(--ink-soft);font:inherit;font-size:13px;text-decoration:underline;padding:4px;align-self:flex-end;cursor:pointer}
   .shibou-filter{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font-size:16px;font-family:inherit;margin:10px 0}
   .shibou-list{max-height:52vh;overflow-y:auto;border:2px solid var(--line);border-radius:14px;background:#fff;margin-bottom:12px}
@@ -447,6 +459,7 @@
         <span class="mc-body"><span class="mc-title">志望校の過去問にチャレンジ <span id="kakomonCount" class="rev-badge"></span></span><span class="mc-desc" id="kakomonDesc">入試で問われた知識をもとに作った問題だよ（実際の過去問そのものではないよ）。答えを見て、自分で○×をつけるよ</span></span>
       </button>
       <button class="link-btn" id="shibouEdit" style="display:none">志望校を変える</button>
+      <button class="link-btn" id="keikoBtn" style="display:none;min-height:44px">志望校の出題傾向を見る</button>
       <button class="mode-card" id="modeDaily">
         <span class="mc-emoji" id="modeDailyEmoji">📅</span>
         <span class="mc-body"><span class="mc-title" id="modeDailyTitle">今日の30問</span><span class="mc-desc" id="modeDailyDesc">全範囲からランダム約30問。毎日やって🔥連続をのばそう</span></span>
@@ -474,6 +487,7 @@
       <button class="btn secondary" id="logoutBtn">ログアウト</button>
     </div>
     <div class="toolrow" id="shareRow" style="display:none"><button class="btn secondary" id="shareBtn">友だちに送る</button></div>
+    <div style="text-align:center;margin-top:8px"><button class="linkbtn" id="voiceBtn" style="display:none;min-height:44px">意見・要望を送る</button></div>
   </section>
 
   <!-- クイズ -->
@@ -502,6 +516,21 @@
       <button class="linkbtn" id="dontknow">分からない（答えを見る）</button>
     </div>
   </section>
+
+  <!-- 意見・要望（ホームの下のリンクから開く。管理ページの「問題の報告」に並ぶ） -->
+  <div id="voiceOverlay" role="dialog" aria-modal="true" aria-labelledby="voiceTitle" style="display:none;position:fixed;inset:0;background:rgba(42,39,35,.5);z-index:90;align-items:center;justify-content:center;padding:16px">
+    <div style="background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:20px;max-width:420px;width:100%">
+      <div id="voiceTitle" style="font-size:16px;font-weight:800;margin-bottom:6px">意見・要望を送る</div>
+      <div style="font-size:13px;color:var(--ink-soft);margin-bottom:10px;line-height:1.6">「こんな問題がほしい」「ここが使いにくい」など、なんでも書いてね。返事はできないけれど、ぜんぶ読みます。</div>
+      <textarea id="voiceText" maxlength="200" rows="4" aria-label="意見・要望" placeholder="200文字まで"
+        style="width:100%;box-sizing:border-box;padding:10px 12px;border:2px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;line-height:1.6;resize:vertical"></textarea>
+      <div id="voiceMsg" role="status" style="min-height:18px;font-size:13px;color:var(--wrong);margin-top:6px"></div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn secondary" id="voiceCancel" style="flex:1">やめる</button>
+        <button class="btn" id="voiceSend" style="flex:1">送る</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 問題の報告（答え合わせ後に⚠️ボタンから開く。講師だけが管理ページで見る） -->
   <div id="reportOverlay" style="display:none;position:fixed;inset:0;background:rgba(42,39,35,.5);z-index:90;align-items:center;justify-content:center;padding:16px">
@@ -604,6 +633,14 @@
       <button class="btn" id="kkHome">ホームへ戻る</button>
       <button class="btn secondary" id="kkAgain">もう一セットやる</button>
     </div>
+  </section>
+
+  <!-- 志望校の出題傾向（外部版だけ。2026-12-25） -->
+  <section id="keiko" class="screen">
+    <h2 style="margin:8px 0 4px">志望校の出題傾向（社会）</h2>
+    <div class="hint">過去問の設問を1問ずつ数えた結果だよ。「多め・少なめ」は、数えた学校どうしでくらべたもの。</div>
+    <div id="keikoBody"></div>
+    <button class="btn secondary" id="keikoBack">もどる</button>
   </section>
 
   <!-- 志望校えらび -->
@@ -1127,6 +1164,26 @@ const DEFAULT_CARDS = [
   {"id": "tokei-yunyu-tekkoseki", "comp": "産業編", "pref": "全国", "cat": "資源", "type": "single", "q": "表は、日本がある資源を輸入している相手国と割合です。この資源は？", "a": ["鉄鉱石"], "choices": ["石炭", "鉄鉱石", "原油", "液化天然ガス"], "note": "オーストラリアとブラジルでほとんど", "region": "全国", "badgeCat": "工業", "image": "yunyu_tekkoseki.png"},
   {"id": "tokei-jinko-koreika", "comp": "産業編", "pref": "全国", "cat": "人口", "type": "single", "q": "表は、65歳以上の人口の割合が高い県です。Aにあてはまる県は？", "a": ["秋田県"], "choices": ["秋田県", "東京都", "沖縄県", "愛知県"], "note": "秋田県が最も高い。低いのは東京都・沖縄県・愛知県", "region": "全国", "badgeCat": "文脈", "image": "jinko_koreika.png"},
   {"id": "tokei-kogyo-pref-aichi", "comp": "産業編", "pref": "全国", "cat": "工業", "type": "single", "q": "表は、製造品出荷額等が多い都道府県です。Aにあてはまる県は？", "a": ["愛知県"], "choices": ["東京都", "愛知県", "福岡県", "広島県"], "note": "自動車工業がさかんで、全国の約15％。中京工業地帯", "region": "全国", "badgeCat": "工業", "image": "kogyo_pref_aichi.png"},
+  {"id": "world-usa", "comp": "自然編", "pref": "世界", "cat": "世界の国", "type": "single", "q": "世界地図で赤くぬった国は？", "a": ["アメリカ"], "choices": ["カナダ", "アメリカ", "メキシコ", "ブラジル"], "note": "首都はワシントンD.C.。はなれた所にあるアラスカとハワイもアメリカ", "region": "世界", "badgeCat": "世界", "image": "sekai_01_usa.png"},
+  {"id": "world-china", "comp": "自然編", "pref": "世界", "cat": "世界の国", "type": "single", "q": "世界地図で赤くぬった国は？", "a": ["中国"], "choices": ["中国", "モンゴル", "インド", "ロシア"], "note": "首都はペキン。日本の最大の貿易相手国", "region": "世界", "badgeCat": "世界", "image": "sekai_02_china.png"},
+  {"id": "world-india", "comp": "自然編", "pref": "世界", "cat": "世界の国", "type": "single", "q": "世界地図で赤くぬった国は？", "a": ["インド"], "choices": ["パキスタン", "インド", "サウジアラビア", "タイ"], "note": "首都はデリー。人口は世界一（2023年に中国をぬいた）", "region": "世界", "badgeCat": "世界", "image": "sekai_04_india.png"},
+  {"id": "world-uk", "comp": "自然編", "pref": "世界", "cat": "世界の国", "type": "single", "q": "世界地図で赤くぬった国は？", "a": ["イギリス"], "choices": ["フランス", "ドイツ", "イギリス", "イタリア"], "note": "首都はロンドン。本初子午線が通る。2020年にEUをはなれた", "region": "世界", "badgeCat": "世界", "image": "sekai_05_uk.png"},
+  {"id": "world-russia", "comp": "自然編", "pref": "世界", "cat": "世界の国", "type": "single", "q": "世界地図で赤くぬった国は？", "a": ["ロシア"], "choices": ["中国", "カナダ", "アメリカ", "ロシア"], "note": "面積は世界一。首都はモスクワ", "region": "世界", "badgeCat": "世界", "image": "sekai_07_russia.png"},
+  {"id": "world-ukraine", "comp": "自然編", "pref": "世界", "cat": "世界の国", "type": "single", "q": "世界地図で赤くぬった国は？", "a": ["ウクライナ"], "choices": ["ポーランド", "ウクライナ", "トルコ", "ドイツ"], "note": "首都はキーウ。黒海の北にある。2022年にロシアが侵攻した", "region": "世界", "badgeCat": "世界", "image": "sekai_08_ukraine.png"},
+  {"id": "world-australia", "comp": "自然編", "pref": "世界", "cat": "世界の国", "type": "single", "q": "世界地図で赤くぬった国は？", "a": ["オーストラリア"], "choices": ["ニュージーランド", "ブラジル", "オーストラリア", "インドネシア"], "note": "首都はキャンベラ。日本は鉄鉱石と石炭を多く輸入している", "region": "世界", "badgeCat": "世界", "image": "sekai_09_australia.png"},
+  {"id": "world-brazil", "comp": "自然編", "pref": "世界", "cat": "世界の国", "type": "single", "q": "世界地図で赤くぬった国は？", "a": ["ブラジル"], "choices": ["アルゼンチン", "メキシコ", "ペルー", "ブラジル"], "note": "首都はブラジリア。日系人が多い。コーヒー豆と鉄鉱石", "region": "世界", "badgeCat": "世界", "image": "sekai_10_brazil.png"},
+  {"id": "world-korea", "comp": "自然編", "pref": "世界", "cat": "世界の国", "type": "single", "q": "世界地図で赤くぬった国は？", "a": ["韓国"], "choices": ["北朝鮮", "韓国", "台湾", "モンゴル"], "note": "首都はソウル。日本にいちばん近い国の一つ", "region": "世界", "badgeCat": "世界", "image": "sekai_11_korea.png"},
+  {"id": "world-saudi", "comp": "自然編", "pref": "世界", "cat": "世界の国", "type": "single", "q": "世界地図で赤くぬった国は？", "a": ["サウジアラビア"], "choices": ["イラン", "イラク", "サウジアラビア", "エジプト"], "note": "首都はリヤド。日本の原油の輸入先。イスラム教の聖地メッカがある", "region": "世界", "badgeCat": "世界", "image": "sekai_15_saudi.png"},
+  {"id": "world-israel", "comp": "自然編", "pref": "世界", "cat": "世界の国", "type": "single", "q": "世界地図で赤くぬった国は？", "a": ["イスラエル"], "choices": ["シリア", "イラク", "トルコ", "イスラエル"], "note": "地中海の東の岸にある。パレスチナ問題", "region": "世界", "badgeCat": "世界", "image": "sekai_18_israel.png"},
+  {"id": "world-egypt", "comp": "自然編", "pref": "世界", "cat": "世界の国", "type": "single", "q": "世界地図で赤くぬった国は？", "a": ["エジプト"], "choices": ["エジプト", "南アフリカ", "サウジアラビア", "トルコ"], "note": "ナイル川・ピラミッド・スエズ運河", "region": "世界", "badgeCat": "世界", "image": "sekai_20_egypt.png"},
+  {"id": "world-taiwan", "comp": "自然編", "pref": "世界", "cat": "世界の国", "type": "single", "q": "世界地図で赤くぬったところは？", "a": ["台湾"], "choices": ["韓国", "台湾", "フィリピン", "ベトナム"], "note": "沖縄県の与那国島のすぐ西。半導体の生産がさかん", "region": "世界", "badgeCat": "世界", "image": "sekai_23_taiwan.png"},
+  {"id": "world-iran", "comp": "自然編", "pref": "世界", "cat": "世界の国", "type": "single", "q": "世界地図で赤くぬった国は？", "a": ["イラン"], "choices": ["イラク", "サウジアラビア", "イラン", "トルコ"], "note": "ペルシャ湾の北にある。首都はテヘラン", "region": "世界", "badgeCat": "世界", "image": "sekai_24_iran.png"},
+  {"id": "world-equator", "comp": "自然編", "pref": "世界", "cat": "世界地図", "type": "single", "q": "世界地図に引いた赤い線の名前は？", "a": ["赤道"], "choices": ["赤道", "本初子午線", "日付変更線", "北回帰線"], "note": "緯度0度の線。インドネシア・アフリカの中部・南アメリカの北部を通る", "region": "世界", "badgeCat": "世界", "image": "sekai_25_equator.png"},
+  {"id": "world-prime", "comp": "自然編", "pref": "世界", "cat": "世界地図", "type": "single", "q": "世界地図に引いた赤い線の名前は？", "a": ["本初子午線"], "choices": ["赤道", "本初子午線", "日付変更線", "北回帰線"], "note": "経度0度の線。イギリスのロンドンを通る。時差の基準", "region": "世界", "badgeCat": "世界", "image": "sekai_26_prime.png"},
+  {"id": "world-dateline", "comp": "自然編", "pref": "世界", "cat": "世界地図", "type": "single", "q": "世界地図に引いた赤い線の名前は？", "a": ["日付変更線"], "choices": ["赤道", "本初子午線", "日付変更線", "北回帰線"], "note": "ほぼ経度180度。太平洋の上にある。実際の線は国をよけて曲がっている", "region": "世界", "badgeCat": "世界", "image": "sekai_27_dateline.png"},
+  {"id": "world-eurasia", "comp": "自然編", "pref": "世界", "cat": "世界地図", "type": "single", "q": "世界地図で赤くぬった大陸は？", "a": ["ユーラシア大陸"], "choices": ["ユーラシア大陸", "アフリカ大陸", "北アメリカ大陸", "オーストラリア大陸"], "note": "六大陸でいちばん大きい。アジアとヨーロッパがある", "region": "世界", "badgeCat": "世界", "image": "sekai_28_eurasia.png"},
+  {"id": "world-pacific", "comp": "自然編", "pref": "世界", "cat": "世界地図", "type": "single", "q": "世界地図の★の海の名前は？", "a": ["太平洋"], "choices": ["大西洋", "インド洋", "太平洋", "日本海"], "note": "三大洋でいちばん大きい。日本の東に広がる", "region": "世界", "badgeCat": "世界", "image": "sekai_29_pacific.png"},
+  {"id": "world-africa", "comp": "自然編", "pref": "世界", "cat": "世界地図", "type": "single", "q": "世界地図で赤くぬった大陸は？", "a": ["アフリカ大陸"], "choices": ["ユーラシア大陸", "アフリカ大陸", "北アメリカ大陸", "オーストラリア大陸"], "note": "2番目に大きい大陸。まん中を赤道が通る", "region": "世界", "badgeCat": "世界", "image": "sekai_30_africa.png"},
 ];
 /* ===== 1b. 地方・称号カテゴリの割り当て（CSVに無い既定カード用に自動算出） ===== */
 const PREF_REGION = {
@@ -1266,6 +1323,7 @@ const BADGES = [
   {key:"region_chugoku",       name:"中国マスター",       emoji:"⛩️", type:"region", match:"中国"},
   {key:"region_shikoku",       name:"四国マスター",       emoji:"🌀", type:"region", match:"四国"},
   {key:"region_kyushuokinawa", name:"九州沖縄マスター",   emoji:"🌺", type:"region", match:"九州沖縄"},
+  {key:"region_world",         name:"世界マスター",       emoji:"🌍", type:"region", match:"世界"},
   {key:"river_plain_lake", name:"川・平野・湖マスター",   emoji:"🏞️", type:"badgeCat", match:"川・平野・湖"},
   {key:"mtn_volcano",      name:"山・火山・台地マスター", emoji:"🌋", type:"badgeCat", match:"山・火山・台地"},
   {key:"sea",         name:"海マスター",       emoji:"🌊", type:"badgeCat", match:"海"},
@@ -1653,6 +1711,7 @@ function renderHome(){
   renderShibou();
   // ランキングはオンライン時のみ入口を出す
   $('modeRank').style.display=(ONLINE()&&state.online)?"":"none";
+  $('voiceBtn').style.display=(ONLINE()&&state.online)?"":"none";
   // 今日の30問：クリア済みなら見た目を変える
   const dailyDone = state.daily30Date===todayStr();
   $('modeDaily').classList.toggle('done',dailyDone);
@@ -2115,6 +2174,24 @@ function judge(correct){
 
 $('quitBtn').onclick=()=>{saveState();renderHome();show('home');};
 
+/* ===== 意見・要望（2026-12-25）。ホームの下のリンクから。送り先は問題の報告と同じ report_question で、
+   question_id="voice"・理由=その他 として入る（管理ページの「問題の報告」に並ぶ。SQL は変えていない）。
+   登録している人だけ（ゲストはサーバーが受けつけないので、リンクを出さない）。 ===== */
+$('voiceBtn').onclick=()=>{ $('voiceText').value=""; $('voiceMsg').textContent=""; $('voiceMsg').style.color="var(--wrong)"; $('voiceSend').style.display=""; $('voiceCancel').textContent="やめる"; $('voiceOverlay').style.display="flex"; };
+$('voiceCancel').onclick=()=>{$('voiceOverlay').style.display="none";};
+$('voiceSend').onclick=async()=>{
+  const t=$('voiceText').value.trim();
+  if(!t){$('voiceMsg').textContent="ひとこと書いてね";return;}
+  $('voiceSend').disabled=true; $('voiceMsg').textContent="送信中…";
+  try{
+    const r=await rpc('report_question',{p_nick:state.nick,p_number:state.pin,p_subject:SUBJECT,
+      p_question_id:"voice",p_question_text:"（アプリへの意見・要望）",p_reason:"other",p_comment:t});
+    if(r&&r.ok){ $('voiceMsg').style.color="var(--ok)"; $('voiceMsg').textContent="送ったよ。ありがとう！"; $('voiceSend').style.display="none"; $('voiceCancel').textContent="とじる"; }
+    else $('voiceMsg').textContent=(r&&r.reason==="too_many")?"今日はたくさん送ってくれたので、また明日お願いします":"送れなかったよ。あとでもう一度ためしてね";
+  }catch(e){$('voiceMsg').textContent="送れなかったよ。あとでもう一度ためしてね";}
+  finally{$('voiceSend').disabled=false;}
+};
+
 /* ===== 問題の報告（生徒→講師）。答え合わせ後の⚠️ボタンから ===== */
 let reportCard=null;
 $('reportBtn').onclick=()=>{
@@ -2519,7 +2596,41 @@ function shibouPool(){
   if(pool.length<DAILY_GOAL) pool.push(...pick(shibouCards(),DAILY_GOAL-pool.length,taken));
   return shuffle(pool);
 }
-function renderShibou(){ renderShibouCore(); renderKakomon(); }
+function renderShibou(){ renderShibouCore(); renderKakomon(); renderKeikoBtn(); }
+/* 志望校の出題傾向（2026-12-25）。外部版だけ（塾生版には出さない＝本人の決定）。データは ../keiko.json（build_keiko.mjs が
+   中学入試DBの「社会の出題傾向」と同じ集計から作る。過去問30問以上の学校だけ）。ファイルが無ければ入口を出さない。
+   アプリの外のページへは飛ばさず、この画面の中で見せる。 */
+let KEIKO=null, keikoTried=false;
+const KEIKO_ON=TENANT==="public"&&["chiri","rekishi","koumin"].includes(SUBJECT);
+async function loadKeiko(){
+  if(keikoTried)return; keikoTried=true;
+  try{const res=await fetch("../keiko.json",{cache:"no-cache"}); if(res.ok){KEIKO=await res.json(); renderKeikoBtn();}}catch(e){keikoTried=false;}
+}
+function renderKeikoBtn(){
+  const b=$('keikoBtn');
+  if(!KEIKO_ON||!SHIBOU_SCHOOLS.length){b.style.display="none";return;}
+  if(!KEIKO){b.style.display="none";loadKeiko();return;} // 志望校を選んだ人だけ読みこむ
+  b.style.display=SHIBOU_SCHOOLS.some(sid=>KEIKO[sid])?"":"none";
+}
+function openKeiko(){
+  if(!KEIKO)return;
+  const DOM=["地理","歴史","公民"], miss=[];
+  $('keikoBody').innerHTML=SHIBOU_SCHOOLS.map(sid=>{
+    const k=KEIKO[sid], name=SHIBOU[sid].n;
+    if(!k){miss.push(name);return "";}
+    return `<div class="keiko-card"><h3>${esc(name)}</h3>
+      <div class="keiko-sub">${esc(k.y)}の過去問 ${k.n}問</div>
+      <p class="keiko-gist">${esc(k.g)}</p>
+      ${DOM.map((d,i)=>`<div class="keiko-dom"><span>${d}</span><i style="width:${Math.max(2,k.d[i])}%"></i><b>${k.d[i]}%</b></div>`).join("")}
+      <div class="keiko-ax">${k.a.map(x=>`<div>${esc(x[0])}<b>${x[1]}%</b>${esc(x[2]||"ふつう")}</div>`).join("")}</div>
+      ${k.m.length?`<div class="keiko-list"><span>ほかの学校より多い：</span>${esc(k.m.join("、"))}</div>`:""}
+      ${k.f.length?`<div class="keiko-list"><span>ほかの学校より少ない：</span>${esc(k.f.join("、"))}</div>`:""}
+    </div>`;}).join("")
+    +(miss.length?`<div class="hint">${esc(miss.join("・"))}は、数えた過去問が少ないので出していないよ。</div>`:"");
+  show('keiko'); window.scrollTo(0,0);
+}
+$('keikoBtn').onclick=openKeiko;
+$('keikoBack').onclick=()=>{show('home');};
 function renderShibouCore(){
   const card=$('modeShibou'), hint=$('shibouHint');
   if(!shibouSubj()||!SHIBOU){card.style.display="none";hint.style.display="none";$('shibouEdit').style.display="none";return;}

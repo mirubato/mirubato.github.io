@@ -45,6 +45,18 @@
   .btn.secondary:active{transform:translateY(3px);box-shadow:0 0 0 var(--line)}
   .guest-note{border:2px solid var(--line);border-radius:14px;background:#fff;padding:12px;font-size:13px;line-height:1.7;display:flex;flex-direction:column;gap:10px}
   .guest-note .btn{padding:10px;font-size:15px}
+  .keiko-card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;text-align:left}
+  .keiko-card h3{font-size:16px;margin:0}
+  .keiko-sub{font-size:13px;color:var(--ink-soft);margin:2px 0 8px;font-variant-numeric:tabular-nums}
+  .keiko-gist{font-size:15px;line-height:1.7;margin:0 0 10px}
+  .keiko-dom{display:grid;grid-template-columns:3em 1fr 3em;gap:8px;align-items:center;font-size:13px;margin:4px 0;font-variant-numeric:tabular-nums}
+  .keiko-dom i{display:block;height:10px;border-radius:5px;background:var(--blue)}
+  .keiko-dom b{font-weight:700;text-align:right}
+  .keiko-ax{display:flex;gap:8px;margin:12px 0 4px}
+  .keiko-ax div{flex:1;border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;font-size:12px;color:var(--ink-soft)}
+  .keiko-ax b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .keiko-list{font-size:13px;line-height:1.7;margin:8px 0 0;color:var(--ink)}
+  .keiko-list span{color:var(--ink-soft)}
   .link-btn{background:none;border:none;color:var(--ink-soft);font:inherit;font-size:13px;text-decoration:underline;padding:4px;align-self:flex-end;cursor:pointer}
   .shibou-filter{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font-size:16px;font-family:inherit;margin:10px 0}
   .shibou-list{max-height:52vh;overflow-y:auto;border:2px solid var(--line);border-radius:14px;background:#fff;margin-bottom:12px}
@@ -447,6 +459,7 @@
         <span class="mc-body"><span class="mc-title">志望校の過去問にチャレンジ <span id="kakomonCount" class="rev-badge"></span></span><span class="mc-desc" id="kakomonDesc">入試で問われた知識をもとに作った問題だよ（実際の過去問そのものではないよ）。答えを見て、自分で○×をつけるよ</span></span>
       </button>
       <button class="link-btn" id="shibouEdit" style="display:none">志望校を変える</button>
+      <button class="link-btn" id="keikoBtn" style="display:none;min-height:44px">志望校の出題傾向を見る</button>
       <button class="mode-card" id="modeDaily">
         <span class="mc-emoji" id="modeDailyEmoji">📅</span>
         <span class="mc-body"><span class="mc-title" id="modeDailyTitle">今日の30問</span><span class="mc-desc" id="modeDailyDesc">全範囲からランダム約30問。毎日やって🔥連続をのばそう</span></span>
@@ -474,6 +487,7 @@
       <button class="btn secondary" id="logoutBtn">ログアウト</button>
     </div>
     <div class="toolrow" id="shareRow" style="display:none"><button class="btn secondary" id="shareBtn">友だちに送る</button></div>
+    <div style="text-align:center;margin-top:8px"><button class="linkbtn" id="voiceBtn" style="display:none;min-height:44px">意見・要望を送る</button></div>
   </section>
 
   <!-- クイズ -->
@@ -502,6 +516,21 @@
       <button class="linkbtn" id="dontknow">分からない（答えを見る）</button>
     </div>
   </section>
+
+  <!-- 意見・要望（ホームの下のリンクから開く。管理ページの「問題の報告」に並ぶ） -->
+  <div id="voiceOverlay" role="dialog" aria-modal="true" aria-labelledby="voiceTitle" style="display:none;position:fixed;inset:0;background:rgba(42,39,35,.5);z-index:90;align-items:center;justify-content:center;padding:16px">
+    <div style="background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:20px;max-width:420px;width:100%">
+      <div id="voiceTitle" style="font-size:16px;font-weight:800;margin-bottom:6px">意見・要望を送る</div>
+      <div style="font-size:13px;color:var(--ink-soft);margin-bottom:10px;line-height:1.6">「こんな問題がほしい」「ここが使いにくい」など、なんでも書いてね。返事はできないけれど、ぜんぶ読みます。</div>
+      <textarea id="voiceText" maxlength="200" rows="4" aria-label="意見・要望" placeholder="200文字まで"
+        style="width:100%;box-sizing:border-box;padding:10px 12px;border:2px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;line-height:1.6;resize:vertical"></textarea>
+      <div id="voiceMsg" role="status" style="min-height:18px;font-size:13px;color:var(--wrong);margin-top:6px"></div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn secondary" id="voiceCancel" style="flex:1">やめる</button>
+        <button class="btn" id="voiceSend" style="flex:1">送る</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 問題の報告（答え合わせ後に⚠️ボタンから開く。講師だけが管理ページで見る） -->
   <div id="reportOverlay" style="display:none;position:fixed;inset:0;background:rgba(42,39,35,.5);z-index:90;align-items:center;justify-content:center;padding:16px">
@@ -604,6 +633,14 @@
       <button class="btn" id="kkHome">ホームへ戻る</button>
       <button class="btn secondary" id="kkAgain">もう一セットやる</button>
     </div>
+  </section>
+
+  <!-- 志望校の出題傾向（外部版だけ。2026-12-25） -->
+  <section id="keiko" class="screen">
+    <h2 style="margin:8px 0 4px">志望校の出題傾向（社会）</h2>
+    <div class="hint">過去問の設問を1問ずつ数えた結果だよ。「多め・少なめ」は、数えた学校どうしでくらべたもの。</div>
+    <div id="keikoBody"></div>
+    <button class="btn secondary" id="keikoBack">もどる</button>
   </section>
 
   <!-- 志望校えらび -->
@@ -2251,6 +2288,7 @@ function renderHome(){
   renderShibou();
   // ランキングはオンライン時のみ入口を出す
   $('modeRank').style.display=(ONLINE()&&state.online)?"":"none";
+  $('voiceBtn').style.display=(ONLINE()&&state.online)?"":"none";
   // 今日の30問：クリア済みなら見た目を変える
   const dailyDone = state.daily30Date===todayStr();
   $('modeDaily').classList.toggle('done',dailyDone);
@@ -2713,6 +2751,24 @@ function judge(correct){
 
 $('quitBtn').onclick=()=>{saveState();renderHome();show('home');};
 
+/* ===== 意見・要望（2026-12-25）。ホームの下のリンクから。送り先は問題の報告と同じ report_question で、
+   question_id="voice"・理由=その他 として入る（管理ページの「問題の報告」に並ぶ。SQL は変えていない）。
+   登録している人だけ（ゲストはサーバーが受けつけないので、リンクを出さない）。 ===== */
+$('voiceBtn').onclick=()=>{ $('voiceText').value=""; $('voiceMsg').textContent=""; $('voiceMsg').style.color="var(--wrong)"; $('voiceSend').style.display=""; $('voiceCancel').textContent="やめる"; $('voiceOverlay').style.display="flex"; };
+$('voiceCancel').onclick=()=>{$('voiceOverlay').style.display="none";};
+$('voiceSend').onclick=async()=>{
+  const t=$('voiceText').value.trim();
+  if(!t){$('voiceMsg').textContent="ひとこと書いてね";return;}
+  $('voiceSend').disabled=true; $('voiceMsg').textContent="送信中…";
+  try{
+    const r=await rpc('report_question',{p_nick:state.nick,p_number:state.pin,p_subject:SUBJECT,
+      p_question_id:"voice",p_question_text:"（アプリへの意見・要望）",p_reason:"other",p_comment:t});
+    if(r&&r.ok){ $('voiceMsg').style.color="var(--ok)"; $('voiceMsg').textContent="送ったよ。ありがとう！"; $('voiceSend').style.display="none"; $('voiceCancel').textContent="とじる"; }
+    else $('voiceMsg').textContent=(r&&r.reason==="too_many")?"今日はたくさん送ってくれたので、また明日お願いします":"送れなかったよ。あとでもう一度ためしてね";
+  }catch(e){$('voiceMsg').textContent="送れなかったよ。あとでもう一度ためしてね";}
+  finally{$('voiceSend').disabled=false;}
+};
+
 /* ===== 問題の報告（生徒→講師）。答え合わせ後の⚠️ボタンから ===== */
 let reportCard=null;
 $('reportBtn').onclick=()=>{
@@ -3117,7 +3173,41 @@ function shibouPool(){
   if(pool.length<DAILY_GOAL) pool.push(...pick(shibouCards(),DAILY_GOAL-pool.length,taken));
   return shuffle(pool);
 }
-function renderShibou(){ renderShibouCore(); renderKakomon(); }
+function renderShibou(){ renderShibouCore(); renderKakomon(); renderKeikoBtn(); }
+/* 志望校の出題傾向（2026-12-25）。外部版だけ（塾生版には出さない＝本人の決定）。データは ../keiko.json（build_keiko.mjs が
+   中学入試DBの「社会の出題傾向」と同じ集計から作る。過去問30問以上の学校だけ）。ファイルが無ければ入口を出さない。
+   アプリの外のページへは飛ばさず、この画面の中で見せる。 */
+let KEIKO=null, keikoTried=false;
+const KEIKO_ON=TENANT==="public"&&["chiri","rekishi","koumin"].includes(SUBJECT);
+async function loadKeiko(){
+  if(keikoTried)return; keikoTried=true;
+  try{const res=await fetch("../keiko.json",{cache:"no-cache"}); if(res.ok){KEIKO=await res.json(); renderKeikoBtn();}}catch(e){keikoTried=false;}
+}
+function renderKeikoBtn(){
+  const b=$('keikoBtn');
+  if(!KEIKO_ON||!SHIBOU_SCHOOLS.length){b.style.display="none";return;}
+  if(!KEIKO){b.style.display="none";loadKeiko();return;} // 志望校を選んだ人だけ読みこむ
+  b.style.display=SHIBOU_SCHOOLS.some(sid=>KEIKO[sid])?"":"none";
+}
+function openKeiko(){
+  if(!KEIKO)return;
+  const DOM=["地理","歴史","公民"], miss=[];
+  $('keikoBody').innerHTML=SHIBOU_SCHOOLS.map(sid=>{
+    const k=KEIKO[sid], name=SHIBOU[sid].n;
+    if(!k){miss.push(name);return "";}
+    return `<div class="keiko-card"><h3>${esc(name)}</h3>
+      <div class="keiko-sub">${esc(k.y)}の過去問 ${k.n}問</div>
+      <p class="keiko-gist">${esc(k.g)}</p>
+      ${DOM.map((d,i)=>`<div class="keiko-dom"><span>${d}</span><i style="width:${Math.max(2,k.d[i])}%"></i><b>${k.d[i]}%</b></div>`).join("")}
+      <div class="keiko-ax">${k.a.map(x=>`<div>${esc(x[0])}<b>${x[1]}%</b>${esc(x[2]||"ふつう")}</div>`).join("")}</div>
+      ${k.m.length?`<div class="keiko-list"><span>ほかの学校より多い：</span>${esc(k.m.join("、"))}</div>`:""}
+      ${k.f.length?`<div class="keiko-list"><span>ほかの学校より少ない：</span>${esc(k.f.join("、"))}</div>`:""}
+    </div>`;}).join("")
+    +(miss.length?`<div class="hint">${esc(miss.join("・"))}は、数えた過去問が少ないので出していないよ。</div>`:"");
+  show('keiko'); window.scrollTo(0,0);
+}
+$('keikoBtn').onclick=openKeiko;
+$('keikoBack').onclick=()=>{show('home');};
 function renderShibouCore(){
   const card=$('modeShibou'), hint=$('shibouHint');
   if(!shibouSubj()||!SHIBOU){card.style.display="none";hint.style.display="none";$('shibouEdit').style.display="none";return;}
